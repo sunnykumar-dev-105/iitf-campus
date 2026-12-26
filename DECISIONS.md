@@ -1,0 +1,25 @@
+# Decisions — IITF Campus
+
+Each entry: decision · reason · consequence.
+
+1. **One Django application serving API and PWA.** Institutional load is small; one container is the cheapest to host and operate. Consequence: no CORS, same-origin cookies, single deploy.
+2. **SQLite for local development, PostgreSQL for production and CI.** PostgreSQL was not installed in the build environment. All queries avoid backend-specific JSON lookups (e.g. `roles__contains`) so both work; CI runs the suite on PostgreSQL.
+3. **No PostGIS.** The campus plan uses layout rectangles and site paths; no spatial queries are needed. Revisit if multi-campus distance or catchment analysis is added.
+4. **No Celery/Redis yet.** OCR takes ~1.7 s per image locally and runs inside the request; housekeeping runs from `manage.py run_maintenance` on a schedule (Compose `scheduler` service). Add a worker only when measured latency requires it.
+5. **RapidOCR (PP-OCR via ONNX Runtime) instead of Tesseract.** Tesseract was not installed; RapidOCR installs from pip with bundled models, works offline, Apache-2.0. PDFs use the text layer first, then pypdfium2 rendering.
+6. **OR-Tools CP-SAT for planning.** Exact for binary selection with side constraints; reproduces the published enumeration results (5,763 combinations, 307/61 in the sibling project). Money scaled to paise for integer coefficients; exact Decimal re-evaluation for reported numbers.
+7. **Infeasibility explained with a deletion filter over constraint groups.** Gives a minimal conflicting set users can understand ("budget + access route + water") rather than a solver message.
+8. **Frozen, hashed plan inputs.** Approval must refer to exactly what was solved. Numbers are canonicalised before hashing (a bug where `1000000` vs `1000000.00` looked different was found and fixed with a regression test).
+9. **Capabilities, not roles, in code.** Small colleges let one person hold several roles; capabilities keep checks consistent. Membership `roles` is a list.
+10. **Segregation of duties everywhere it affects trust** (evidence, readings, outcomes, plans, reports, repairs, projects, contributions).
+11. **Missing is not zero.** `quality="unavailable"` stores `NULL`; totals report unavailable counts separately.
+12. **Illustrative emission factors.** Defaults (grid 0.716 kgCO₂e/kWh, diesel 2.68 kgCO₂/L, petrol 2.31, LPG 2.98) are labelled "illustrative — verify" because the exact current official edition could not be confirmed offline. Institutions mark factors verified after checking.
+13. **Session auth for web, hashed expiring bearer tokens for mobile.** Avoids storing session cookies in the Flutter app; tokens are revoked on logout and password change.
+14. **Opaque QR tags.** Codes contain `IITF:<tag>`; lookup refuses URLs, so a malicious sticker cannot trigger requests.
+15. **Assistant is deterministic by default.** Answers are assembled from records the caller can see; an optional provider may only rephrase that grounded context and receives no tools.
+16. **Student privacy defaults.** No public profiles; peers see first names only; portfolios visible to the student and supervisors; certificate check pages show only what is printed on the certificate.
+17. **Validated chart palette.** Five-slot categorical palettes for light and dark were checked with the dataviz validator (lightness band, chroma, CVD and normal-vision separation, contrast); a sixth slot failed and was dropped.
+18. **TypeScript without `strict`.** Kept the default Vite settings plus `noUnused*`; API payloads are typed loosely (`any`) to keep velocity. A stricter pass is a reasonable follow-up.
+19. **Flutter dependency pins for Flutter 3.24.5**: `connectivity_plus` 6.x (7.x needs a newer Flutter Gradle plugin); AGP 8.7.3, Gradle 8.10.2, Kotlin 2.0.21, compileSdk 36 (CameraX 1.5 requirements).
+20. **No licence chosen.** Selecting a licence is the author's decision; the README says so.
+21. **Shared engineering with Post4Planet.** The core (tenancy, evidence pipeline, optimizer, delivery, sync) was written here first and adapted for Post4Planet with attribution; the products keep separate domains, datasets, hypotheses and tests.

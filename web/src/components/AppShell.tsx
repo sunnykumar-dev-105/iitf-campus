@@ -173,7 +173,7 @@ function UserMenu() {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger className="flex items-center gap-2 rounded-xl pl-1 pr-2 h-9 hover:bg-[var(--surface-2)]" aria-label="Account menu">
         <span className="grid h-7 w-7 place-items-center rounded-lg bg-forest-100 text-forest-800 dark:bg-forest-800 dark:text-forest-100 text-[12px] font-semibold">
-          {me?.display_name.split(" ").map((p) => p[0]).slice(0, 2).join("")}
+          {(me?.display_name ?? "").split(" ").filter((w) => /^[\p{L}]/u.test(w)).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
         </span>
         <span className="hidden lg:block text-[13px] max-w-[150px] truncate">{me?.display_name}</span>
       </DropdownMenu.Trigger>

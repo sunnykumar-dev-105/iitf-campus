@@ -89,7 +89,7 @@ function ExperimentPanel({ exp }: { exp: any }) {
         <Card title="Run history" subtitle="Every run records parameters, dataset checksums and code version">
           <ul className="text-sm divide-y divide-[var(--line)]">{runs.data!.map((r) => (
             <li key={r.id} className="py-2 flex flex-wrap gap-3 items-center justify-between">
-              <span>{dateTime(r.created_at)} · <code className="text-[12px]">{JSON.stringify(r.parameters)}</code></span>
+              <span className="min-w-0 break-all">{dateTime(r.created_at)} · <code className="text-[12px]">{JSON.stringify(r.parameters)}</code></span>
               <span className="flex items-center gap-2"><Pill status={r.status} /> <span className="text-muted text-[12px]">{r.runtime_ms} ms · {r.code_version}</span></span>
             </li>))}</ul>
         </Card>
@@ -104,7 +104,7 @@ function RunResult({ run }: { run: any }) {
   return (
     <Card title="Latest result" subtitle={`${dateTime(run.created_at)} · ${run.runtime_ms} ms · code ${run.code_version}`}
       action={<div className="flex gap-1"><Button size="sm" icon={<Download size={14} />} onClick={() => download(`/research/runs/${run.id}/export/?format=json`)}>JSON</Button>{run.checks.length > 0 && <Button size="sm" onClick={() => download(`/research/runs/${run.id}/export/?format=csv`)}>Checks CSV</Button>}</div>}>
-      {run.status === "failed" && <pre className="text-[12px] text-clay whitespace-pre-wrap">{run.error}</pre>}
+      {run.status === "failed" && <pre className="text-[12px] text-clay whitespace-pre-wrap break-all">{run.error}</pre>}
       {run.checks.length > 0 && (
         <div className="mb-4">
           <div className={cx("text-sm font-medium mb-2", passed === run.checks.length ? "text-forest-700 dark:text-forest-300" : "text-clay")}>{passed}/{run.checks.length} reproduction checks match the published reference values</div>
@@ -134,7 +134,7 @@ function RunResult({ run }: { run: any }) {
       )}
       {r.sweep && <Chart title="Best NPV by budget" categories={r.sweep.map((s: any) => `₹${n(s.budget / 1e5)} L`)} series={[{ name: "NPV", data: r.sweep.map((s: any) => s.npv ?? null) }]} valueFormat={(v) => `₹${n(v / 1e5)} L`} />}
       {r.plan && <p className="text-sm">Plan: {r.plan.plan?.ids?.join(", ") ?? r.plan.status}. At ₹7 lakh: {r.at_7_lakh.status} {r.at_7_lakh.diagnosis?.message}</p>}
-      <details className="mt-3 text-[12.5px]"><summary className="cursor-pointer text-muted">Provenance</summary><pre className="whitespace-pre-wrap mt-1">{JSON.stringify(run.provenance, null, 2)}</pre></details>
+      <details className="mt-3 text-[12.5px]"><summary className="cursor-pointer text-muted">Provenance</summary><pre className="whitespace-pre-wrap break-all mt-1">{JSON.stringify(run.provenance, null, 2)}</pre></details>
     </Card>
   );
 }

@@ -503,4 +503,20 @@ class Command(BaseCommand):
             if stage == "verify":
                 client.force_authenticate(au)
                 client.post(f"/api/evidence/{ev['id']}/review/", {"decision": "verify", "note": "Matched against the original bill."}, HTTP_X_ORGANIZATION=self.org.slug, format="json")
+        # The verified LED project must carry the evidence its verification relied on (the app enforces this for real users).
+        from apps.core.models import AuditEvent
+        from apps.delivery.models import Project
+
+        led = Project.objects.filter(organization=self.org, status="verified").first()
+        photo = SimpleUploadedFile("led-handover-sample.png", bill(["HANDOVER NOTE - FICTIONAL", "180 LED fittings installed", "Academic Block A and canteen", "Checked by facilities team"]), content_type="image/png")
+        client.force_authenticate(self.u["facility_manager"])
+        r = client.post("/api/evidence/", {"file": photo, "kind": "after_photo", "title": "LED handover note (fictional)", "site": self.site("ACAD").id},
+                        HTTP_X_ORGANIZATION=self.org.slug, format="multipart")
+        if led and r.status_code == 201:
+            ev = EvidenceFile.objects.get(pk=r.json()["id"])
+            led.evidence.add(ev)
+            led.outcomes.first() and led.outcomes.first().evidence.add(ev)
+            for action, who, days in [("project.in_progress", "facility_manager", 35), ("project.completed", "facility_manager", 9), ("project.verified", "auditor", 7)]:
+                AuditEvent.objects.create(organization=self.org, actor=self.u[who], action=action, object_type="project", object_id=str(led.pk),
+                                          summary=led.title, at=timezone.now() - timedelta(days=days))
         self.stdout.write(f"Evidence items: {EvidenceFile.objects.filter(organization=self.org).count()}")
