@@ -371,3 +371,14 @@ def test_health_and_search(campus):
     assert APIClient().get("/api/health/").json()["database"] == "ok"
     site(campus, "SRCH")
     assert any(i["type"] == "site" for i in campus["student"].get("/api/search/?q=SRCH").json())
+
+
+def test_input_hash_is_stable_across_decimal_formatting(campus):
+    from decimal import Decimal
+
+    from apps.decisions.models import Scenario
+    from apps.decisions.views import build_inputs
+
+    s = Scenario.objects.create(organization=campus["org"], name="h", budget=Decimal("1000000"), discount_rate=Decimal("0.08"))
+    in_memory = build_inputs(s)[1]
+    assert build_inputs(Scenario.objects.get(pk=s.pk))[1] == in_memory

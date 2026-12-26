@@ -160,8 +160,12 @@ def logout_view(request):
 
 
 class MeView(APIView):
+    def get_permissions(self):
+        # Anonymous visitors get `null` instead of a 401 so the sign-in page loads without console errors.
+        return [permissions.AllowAny()] if self.request.method == "GET" else super().get_permissions()
+
     def get(self, request):
-        return Response(me_payload(request.user))
+        return Response(me_payload(request.user) if request.user.is_authenticated else None)
 
     def patch(self, request):
         user = request.user
@@ -241,10 +245,11 @@ class OrganizationView(APIView):
 class MemberSerializer(serializers.ModelSerializer):
     email = serializers.EmailField(source="user.email", read_only=True)
     display_name = serializers.CharField(source="user.display_name", read_only=True)
+    user_id = serializers.IntegerField(source="user.id", read_only=True)
 
     class Meta:
         model = Membership
-        fields = ["id", "email", "display_name", "roles", "title", "department", "scope_site", "backup", "active", "joined_at"]
+        fields = ["id", "user_id", "email", "display_name", "roles", "title", "department", "scope_site", "backup", "active", "joined_at"]
 
 
 class MembersView(APIView):

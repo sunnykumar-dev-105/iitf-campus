@@ -64,9 +64,10 @@ class Command(BaseCommand):
         if existing.exists() and not opts["reset"]:
             self.stdout.write("Sample workspace already exists. Use --reset to rebuild.")
             return
+        from apps.core.purge import purge_organization
+
         for org in existing:
-            Membership.objects.filter(organization=org).delete()
-            org.delete()
+            purge_organization(org)
         User.objects.filter(email__endswith="@demo.iitf.local").delete()
         self.rng = random.Random(2026)
         with transaction.atomic():

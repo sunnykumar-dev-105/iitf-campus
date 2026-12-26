@@ -38,7 +38,7 @@ def test_login_logout_and_wrong_password(campus):
     assert r.status_code == 200
     assert c.get("/api/auth/me/").status_code == 200
     c.post("/api/auth/logout/")
-    assert c.get("/api/auth/me/").status_code in (401, 403)
+    assert c.get("/api/auth/me/").content in (b"", b"null")  # anonymous: no user
 
 
 def test_mobile_token_login_and_revocation(campus):
@@ -48,7 +48,7 @@ def test_mobile_token_login_and_revocation(campus):
     m.credentials(HTTP_AUTHORIZATION=f"Bearer {tok}")
     assert m.get("/api/auth/me/").status_code == 200
     m.post("/api/auth/logout/")
-    assert m.get("/api/auth/me/").status_code == 401
+    assert m.get("/api/auth/me/").status_code == 401  # a revoked bearer token is rejected outright
 
 
 def test_invitation_flow_assigns_role(campus):
@@ -128,3 +128,18 @@ def test_account_deletion_anonymises(campus):
     assert r.status_code == 200
     s.user.refresh_from_db()
     assert not s.user.is_active and s.user.email.endswith("@invalid.local")
+
+
+def test_purge_organization_removes_only_that_tenant(institution):
+    from apps.accounts.models import Organization
+    from apps.core.purge import purge_organization
+    from apps.operations.models import Asset
+
+    a = institution("Purge A", roles=["facility_manager"])
+    b = institution("Purge B", roles=["facility_manager"])
+    for x in (a, b):
+        site = Site.objects.create(organization=x["org"], parent=x["root"], kind="building", name="B", code="B1")
+        x["facility_manager"].post("/api/assets/", {"site": site.id, "category": "fan", "name": "Fan"})
+    purge_organization(a["org"])
+    assert not Organization.objects.filter(pk=a["org"].pk).exists()
+    assert Asset.objects.filter(organization=b["org"]).count() == 1

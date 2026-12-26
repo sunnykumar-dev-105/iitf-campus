@@ -356,7 +356,7 @@ def command_centre(request):
         reqs = list(ServiceRequirement.objects.filter(organization=org, protected=True))
         out["cards"]["mission_guard"] = {"pass": sum(r.status == "pass" for r in reqs), "fail": sum(r.status == "fail" for r in reqs), "unknown": sum(r.status == "unknown" for r in reqs)}
         for r in [r for r in reqs if r.status == "fail"][:4]:
-            out["actions"].append({"kind": "service_gap", "title": f"Service below minimum: {r.name}", "why": f"{r.baseline_value} vs required {r.floor_value} {r.unit}", "link": "/missionguard", "urgency": 3})
+            out["actions"].append({"kind": "service_gap", "title": f"Service below minimum: {r.name}", "why": f"{r.baseline_value.normalize():f} vs required {r.floor_value.normalize():f} {r.unit}", "link": "/missionguard", "urgency": 3})
     if has_capability(m, "care.view_all"):
         open_issues = Issue.objects.filter(organization=org).exclude(status__in=["verified", "rejected"])
         out["cards"]["issues"] = {"open": open_issues.count(), "overdue": open_issues.filter(due_at__lt=timezone.now()).exclude(status="resolved").count(),
@@ -372,7 +372,7 @@ def command_centre(request):
         out["cards"]["funds"] = {"budget": float(sum((b.amount for b in Budget.objects.filter(organization=org)), Decimal(0))),
                                  "reserved": float(sum((b.reserved() for b in Budget.objects.filter(organization=org)), Decimal(0)))}
     if has_capability(m, "readings.view"):
-        start = today - timedelta(days=364)
+        start = (today.replace(day=1) - timedelta(days=330)).replace(day=1)  # 12 whole months including the current one
         elec = analytics.period_totals(org, "ENV.ELEC.GRID", start, today, m.scope_site)
         water = analytics.period_totals(org, "ENV.WATER.SUPPLY", start, today, m.scope_site)
         em = analytics.emissions(org, start, today, m.scope_site)

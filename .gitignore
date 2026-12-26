@@ -22,3 +22,6 @@ web/dev-dist/
 mobile/build/
 mobile/.dart_tool/
 .DS_Store
+web/screens/
+web/playwright-report/
+web/test-results/

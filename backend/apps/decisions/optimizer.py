@@ -402,7 +402,7 @@ def explain(problem: Problem, ids, objective=None) -> list[dict]:
                         r["reason"] = "Cannot fit with the mandatory work and limits."
                 else:
                     loss = base_value - _objective_value(problem, alt, objective)
-                    alt_txt = f" (alternative to {', '.join(conflicts)})" if conflicts else ""
+                    alt_txt = f" (alternative to {', '.join(by_id[c].name or c for c in conflicts)})" if conflicts else ""
                     r["reason"] = f"Not chosen{alt_txt}: including it lowers the objective by {_fmt(loss, objective)}."
                     r["objective_loss"] = loss
         reasons.append(r)

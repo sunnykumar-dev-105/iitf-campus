@@ -161,6 +161,11 @@ class PlanRunSerializer(OrgSerializer):
         return digest == obj.inputs_hash
 
 
+def num(x):
+    """Canonical decimal text, so 1000000 and 1000000.00 hash identically."""
+    return format(Decimal(str(x)).normalize(), "f")
+
+
 def build_inputs(scenario):
     """Snapshot of every value the solver sees. The hash lets approval detect later edits to quotes or rules."""
     org = scenario.organization
@@ -169,23 +174,23 @@ def build_inputs(scenario):
     options = []
     for c in cands.prefetch_related("depends_on").order_by("id"):
         options.append({
-            "id": str(c.id), "name": c.title, "capital": str(c.capital_cost), "staff": c.staff_hours, "annual_benefit": str(c.annual_benefit),
-            "annual_om": str(c.annual_om), "downside_factor": str(c.downside_factor), "kwh": str(c.energy_kwh_year), "water": str(c.water_kl_year),
-            "co2_kg": str(effective_co2(c, factors)), "social": c.social_score, "governance": c.governance_score,
+            "id": str(c.id), "name": c.title, "capital": num(c.capital_cost), "staff": c.staff_hours, "annual_benefit": num(c.annual_benefit),
+            "annual_om": num(c.annual_om), "downside_factor": num(c.downside_factor), "kwh": num(c.energy_kwh_year), "water": num(c.water_kl_year),
+            "co2_kg": num(effective_co2(c, factors)), "social": c.social_score, "governance": c.governance_score,
             "group": c.exclusive_group or None, "depends_on": [str(d.id) for d in c.depends_on.all()], "service": c.service_effects,
-            "mandatory": c.mandatory, "locked_out": c.locked_out, "capital_profile": {str(k): str(v) for k, v in c.capital_profile.items()},
+            "mandatory": c.mandatory, "locked_out": c.locked_out, "capital_profile": {str(k): num(v) for k, v in c.capital_profile.items()},
             "category": c.category, "site": c.site.name if c.site else "", "version": c.version, "evidence_status": c.evidence_status,
         })
     rules = []
     if scenario.include_service_rules:
         for r in ServiceRequirement.objects.filter(organization=org, protected=True).order_by("id"):
-            rules.append({"id": str(r.id), "name": r.name, "baseline": str(r.baseline_value if r.baseline_value is not None else r.floor_value),
-                          "floor": str(r.floor_value), "unit": r.unit, "site": r.site.name if r.site else "", "baseline_known": r.baseline_value is not None,
+            rules.append({"id": str(r.id), "name": r.name, "baseline": num(r.baseline_value if r.baseline_value is not None else r.floor_value),
+                          "floor": num(r.floor_value), "unit": r.unit, "site": r.site.name if r.site else "", "baseline_known": r.baseline_value is not None,
                           "version": r.version})
-    inputs = {"options": options, "rules": rules, "budget": str(scenario.budget) if scenario.budget is not None else None,
-              "budgets_by_year": {str(k): str(v) for k, v in scenario.budgets_by_year.items()}, "staff_hours": scenario.staff_hours,
-              "max_projects": scenario.max_projects, "years": scenario.horizon_years, "rate": str(scenario.discount_rate),
-              "objective": scenario.objective, "weights": scenario.weights, "benefit_factor": str(scenario.benefit_factor)}
+    inputs = {"options": options, "rules": rules, "budget": num(scenario.budget) if scenario.budget is not None else None,
+              "budgets_by_year": {str(k): num(v) for k, v in scenario.budgets_by_year.items()}, "staff_hours": scenario.staff_hours,
+              "max_projects": scenario.max_projects, "years": scenario.horizon_years, "rate": num(scenario.discount_rate),
+              "objective": scenario.objective, "weights": scenario.weights, "benefit_factor": num(scenario.benefit_factor)}
     digest = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
     return inputs, digest
 
