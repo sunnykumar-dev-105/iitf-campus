@@ -1,0 +1,39 @@
+﻿source,metric,amount,unit
+F05,item14 crossover,0.6248999,fraction of printed saving
+F05,item14 crossover physical,414.4700696,h/year
+F05,item14 crossover scaling,414.3086361,h/year
+F05,extra cost,32800,INR
+F05,extra annual benefit,16946,INR/year
+F05,extra NPV,80909.0393865,INR
+F05,summary fans,20120,kWh/year
+F05,narrative fans,25921,kWh/year
+F05,perfect information at equal odds of 50 and 100 percent,8299.1715722,INR
+F10,60000 payback,5.2910053,years
+F10,60000 NPV,16092.323064,INR
+F10,90000 payback,7.9365079,years
+F10,90000 NPV,-13907.676936,INR
+F10,minimum salvage per old unit for 7 years,354.0,INR
+F10,minimum salvage per old unit for NPV >=0,463.5892312,INR
+F01,annual saving decline to 7y,0.1228323,fraction
+F02,baseline,61740.0,kWh/year
+F02,replacement,28812.0,kWh/year
+F04,summary rounded money,16.3255814,years
+F12,implied hours,1800.0,hours/year
+Simdega T5,baseline,10222,kWh/year
+Simdega T10,forecast,26806.5,kWh/year
+Simdega T5 T10,upper bound for common run time,857.9822058,hours/year
+Dera Bassi,LED payback,0.9961699,years
+Dera Bassi,LED NPV,189284.061293,INR
+Dera Bassi,sensors payback,6.2269117,years
+Dera Bassi,sensors NPV,12802.9746439,INR
+Dera Bassi,both payback,3.8316908,years
+Dera Bassi,both NPV,148738.8612266,INR
+Dera Bassi,sensors after LED payback,8.8961087,years
+Dera Bassi,sensors after LED NPV,-40545.2000664,INR
+Dera Bassi,overlap,1230.72,kWh/year
+Dera Bassi,sensor rate required after LED,0.3050094,fraction
+IIT Roorkee,water balance,1301882,m3/24 months
+IIT Roorkee,balance share,0.2830986,fraction
+IIT Roorkee,rounded rate applied to volume,1287632.36,m3/24 months
+Barkatullah,ground floor ramps missing,0.7931034,fraction inspected
+Barkatullah,unspent share of first recurring instalment,0.7528571,fraction
