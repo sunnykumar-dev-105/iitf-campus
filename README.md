@@ -54,7 +54,7 @@ Production-like stack: `docker compose up --build` (PostgreSQL + app on :8000). 
 
 | Suite | Command | Result (26 Dec 2026) |
 |---|---|---|
-| Backend (pytest, SQLite) | `cd backend && pytest -o addopts=""` | 73 passed |
+| Backend (pytest, SQLite) | `cd backend && pytest -o addopts=""` | 74 passed |
 | Web unit (Vitest) | `cd web && npm test` | 6 passed |
 | End-to-end (Playwright, desktop + mobile) | `cd web && npx playwright test` | 8 passed |
 | Mobile (flutter test) | `cd mobile && flutter test` | 4 passed |

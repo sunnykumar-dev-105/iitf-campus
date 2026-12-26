@@ -11,5 +11,5 @@ First working release of the research extension (not deployed).
 - Delivery, Campus Care, Engage, Impact, Governance, Social, Finance, Reports and Research Lab workspaces.
 - Web PWA with 16 workspaces, offline queue and drafts, command palette, grounded assistant, light/dark themes.
 - Flutter app for students, teachers and maintenance staff with SQLite offline queue.
-- Tests: 73 backend, 6 web unit, 8 end-to-end, 4 Flutter; research reproductions 39/39 reference checks.
+- Tests: 74 backend, 6 web unit, 8 end-to-end, 4 Flutter; research reproductions 39/39 reference checks.
 - Docker, Compose (PostgreSQL + scheduler) and GitHub Actions CI configuration.

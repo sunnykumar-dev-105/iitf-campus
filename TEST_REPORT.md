@@ -6,7 +6,7 @@ Environment: Windows 11, Python 3.14.7, Node 24.15, Flutter 3.24.5 / Dart 3.5.4,
 
 | Suite | Command | Result |
 |---|---|---|
-| Backend unit + integration (SQLite) | `cd backend && pytest -o addopts=""` | **73 passed** (≈190 s; includes real OCR and CP-SAT) |
+| Backend unit + integration (SQLite) | `cd backend && pytest -o addopts=""` | **74 passed** (≈190 s; includes real OCR and CP-SAT) |
 | Backend lint | `ruff check apps config` | clean |
 | Migrations complete | `manage.py makemigrations --check` | no changes |
 | Web typecheck | `npm run typecheck` | clean |
@@ -68,3 +68,8 @@ Environment: Windows 11, Python 3.14.7, Node 24.15, Flutter 3.24.5 / Dart 3.5.4,
 - Optional LLM assistant provider integration.
 - Screen-reader testing (labels and roles were checked through Playwright's accessibility tree only).
 - Load, backup-restore and long-running retention behaviour in production.
+
+## Later fixes (27 December 2026)
+
+- Jurisdiction-scoped users could not open their own evidence before linking a site (found while testing Post4Planet; regression test added, backend now 74 tests).
+- Service levels and indicator values were shown as raw decimals.

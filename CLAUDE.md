@@ -10,7 +10,7 @@ Start a session by reading `PROGRESS.md` (state and next steps) and `DECISIONS.m
 cd backend
 python manage.py migrate && python manage.py seed_demo [--reset]   # fictional sample workspace
 python manage.py runserver                                          # :8000
-pytest -o addopts=""                                                # 73 tests, ~3 min (real OCR + CP-SAT)
+pytest -o addopts=""                                                # 74 tests, ~3 min (real OCR + CP-SAT)
 ruff check apps config
 python manage.py run_maintenance                                    # escalations + retention purge
 
