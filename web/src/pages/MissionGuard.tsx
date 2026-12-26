@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Plus, ShieldCheck } from "lucide-react";
 import { useAct, useGet, useList, patch, post } from "../lib/hooks";
 import { useAuth } from "../lib/auth";
-import { date } from "../lib/format";
+import { date, n } from "../lib/format";
 import { Button, Card, Empty, ErrorState, Field, Input, LoadingBlock, Modal, PageHeader, Pill, Select, Textarea, cx } from "../components/ui";
 
 const CATS = [["classroom", "Classroom availability"], ["laboratory", "Laboratory availability"], ["library", "Library access"], ["equipment", "Essential equipment"], ["drinking_water", "Drinking water"], ["sanitation", "Sanitation"], ["accessibility", "Accessibility"], ["safety", "Safety"], ["continuity", "Service continuity"]];
@@ -41,7 +41,7 @@ export default function MissionGuard() {
             const ratio = r.baseline_value === null ? null : Math.min(1.2, Number(r.baseline_value) / Math.max(0.0001, Number(r.floor_value)));
             return (
               <Card key={r.id} title={r.name} subtitle={`${CATS.find((c) => c[0] === r.category)?.[1]} · ${r.site_name ?? "Institution-wide"}`} action={<Pill status={r.status} />}>
-                <div className="flex items-baseline gap-2"><span className="text-3xl font-semibold tnum">{r.baseline_value ?? "?"}</span><span className="text-muted text-sm">now · minimum {r.floor_value} {r.unit}</span></div>
+                <div className="flex items-baseline gap-2"><span className="text-3xl font-semibold tnum">{r.baseline_value === null ? "?" : n(r.baseline_value, 2)}</span><span className="text-muted text-sm">now · minimum {n(r.floor_value, 2)} {r.unit}</span></div>
                 <div className="mt-3 h-2 rounded-full bg-[var(--line)] relative overflow-hidden" aria-hidden>
                   {ratio !== null && <div className={cx("h-full rounded-full", r.status === "pass" ? "bg-forest-500" : "bg-clay")} style={{ width: `${(ratio / 1.2) * 100}%` }} />}
                   <div className="absolute top-0 bottom-0 w-0.5 bg-[var(--ink)]" style={{ left: `${(1 / 1.2) * 100}%` }} />

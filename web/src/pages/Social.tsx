@@ -34,7 +34,7 @@ export default function Social() {
           <ul className="divide-y divide-[var(--line)]">
             {access.map((r: any) => (
               <li key={r.id} className="py-2.5 flex items-center justify-between gap-3 text-sm">
-                <div><div className="font-medium">{r.name}</div><div className="text-[12px] text-muted">{r.site_name} · {r.baseline_value ?? "unknown"} vs minimum {r.floor_value} {r.unit}</div>{r.interim_measure && <div className="text-[12px] text-muted">Interim: {r.interim_measure}</div>}</div>
+                <div><div className="font-medium">{r.name}</div><div className="text-[12px] text-muted">{r.site_name} · {r.baseline_value === null ? "unknown" : n(r.baseline_value, 2)} vs minimum {n(r.floor_value, 2)} {r.unit}</div>{r.interim_measure && <div className="text-[12px] text-muted">Interim: {r.interim_measure}</div>}</div>
                 <Pill status={r.status} />
               </li>
             ))}
@@ -43,7 +43,7 @@ export default function Social() {
         </Card>
         <Card title="Social indicators recorded" className="lg:col-span-2">
           {(readings.data ?? []).length === 0 ? <p className="text-sm text-muted">No social indicator readings yet. Record sessions delivered, training or incidents from Environmental → Record reading.</p> : (
-            <ul className="text-sm divide-y divide-[var(--line)]">{readings.data!.slice(0, 12).map((r) => <li key={r.id} className="py-2 flex justify-between"><span>{r.indicator_name} · {r.site_name}</span><span className="tnum">{r.value} {r.unit} · {r.period_end}</span></li>)}</ul>
+            <ul className="text-sm divide-y divide-[var(--line)]">{readings.data!.slice(0, 12).map((r) => <li key={r.id} className="py-2 flex justify-between"><span>{r.indicator_name} · {r.site_name}</span><span className="tnum">{n(r.value, 2)} {r.unit} · {r.period_end}</span></li>)}</ul>
           )}
         </Card>
       </div>
