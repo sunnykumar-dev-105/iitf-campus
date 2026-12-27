@@ -2,7 +2,13 @@
 
 **Intelligent Institutional Transformation Framework** — evidence-aware sustainability decisions for schools, colleges and universities that protect the educational mission.
 
-> Research and engineering extension of the team project for **SIH1372** (Smart India Hackathon 2023, Government of Jharkhand higher-education ESG challenge). The original hackathon result belongs to that team project; this repository is a new, independently developed implementation. The software described here has **not** won an award and has **not** been validated in a real institution.
+> The original Mini Juris team won Smart India Hackathon 2023 for the campus ESG challenge **SIH1372**. [Team project](https://github.com/sunnykumar-dev-105/ESG). The follow-on research uses public audits and simulated examples. It has no institutional pilot results.
+
+[**Project website**](https://iitf-campus.pages.dev/) · [Interactive case study](https://sunnykumar-dev-105.github.io/#iitf) · [Research and results](RESEARCH.md) · [Test report](TEST_REPORT.md)
+
+**Sunny Kumar** · Independent research and engineering, 2026. The website presents the research and product screens. Web and mobile development continues separately.
+
+**Try this question.** If the projected savings on a fan replacement fall by a quarter, would you still buy it? [Adjust the assumption](https://sunnykumar-dev-105.github.io/#iitf) and trace the decision through the source audit.
 
 ![Command Centre](docs/screenshots/01-command-centre.png)
 
