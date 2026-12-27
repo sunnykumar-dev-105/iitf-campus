@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IITF Campus — research software for campus sustainability decisions (SIH1372 extension)</title>
+<meta name="description" content="IITF Campus is research software that helps colleges choose and verify sustainability improvements within budget while protecting teaching, laboratories and accessibility. Independent extension of SIH1372 (Smart India Hackathon 2023).">
+<meta property="og:title" content="IITF Campus — campus sustainability decisions that protect education">
+<meta property="og:description" content="Research extension of SIH1372. Reproducible findings, open source, fictional sample data. Not yet deployed as a live application.">
+<meta property="og:image" content="/assets/screens/command-centre.webp">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="IITF Campus home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c7 0 12 5 12 12 0 8-7 13-12 14C10 28 4 23 4 15 4 8 9 3 16 3Z" fill="#1f4d3a"/><path d="M9 22c4-1 9-5 11-13" stroke="#8fbf7a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      IITF Campus
+    </a>
+    <nav class="main" aria-label="Sections">
+      <a class="opt" href="/#origin">Origin</a>
+      <a class="opt" href="/#research">Research</a>
+      <a href="/#findings">Findings</a>
+      <a class="opt" href="/#software">Software</a>
+      <a href="/#status">Status</a>
+      <a href="/app/">App</a>
+      <a href="/mobile/">Mobile</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <div class="status">
+      <span class="chip">Research software · v0.2.0</span>
+      <span class="chip warn">Not yet hosted as a live application</span>
+      <span class="chip">Fictional sample data only</span>
+    </div>
+    <h1>Campus sustainability decisions that never trade away teaching, labs or access.</h1>
+    <p class="lead">IITF Campus helps a college choose, fund, deliver and verify energy, water, accessibility and maintenance improvements within a real budget — and shows, in rupees, what protecting each educational service costs.</p>
+    <div class="cta">
+      <a class="btn primary" href="#findings">See the research findings</a>
+      <a class="btn ghost" href="https://github.com/sunnykumar-dev-105/iitf-campus">Source code on GitHub</a>
+    </div>
+  </div>
+  <div class="campus-art" aria-label="Illustration: a campus plan with library, laboratories, hostel and an accessible route">
+    <svg viewBox="0 0 420 300" role="img" aria-hidden="true">
+      <rect x="0" y="0" width="420" height="300" rx="14" fill="#dbe9e2"/>
+      <path d="M20 250 C120 230 170 160 260 150 S390 110 405 60" stroke="#f6f3ec" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M20 250 C120 230 170 160 260 150 S390 110 405 60" stroke="#b4532a" stroke-width="3" stroke-dasharray="6 8" fill="none"/>
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#1d2a22">
+        <rect x="40" y="40" width="120" height="70" rx="8" fill="#fffdf8" stroke="#1f4d3a"/><text x="52" y="64" font-weight="600">Central Library</text><text x="52" y="84" fill="#5b6a60">open 08:00–20:00</text>
+        <rect x="200" y="30" width="190" height="62" rx="8" fill="#fffdf8" stroke="#1f4d3a"/><text x="212" y="54" font-weight="600">Chemistry Lab 2</text><text x="212" y="74" fill="#b4532a">protected: lab hours, step-free entry</text>
+        <rect x="60" y="150" width="110" height="58" rx="8" fill="#fffdf8" stroke="#1f4d3a"/><text x="72" y="174" font-weight="600">Hostel North</text><text x="72" y="194" fill="#5b6a60">water: metered</text>
+        <rect x="280" y="180" width="110" height="64" rx="8" fill="#fffdf8" stroke="#1f4d3a"/><text x="292" y="204" font-weight="600">Canteen</text><text x="292" y="224" fill="#5b6a60">LED switch point</text><text x="292" y="238" fill="#5b6a60">≈ 414 h / yr</text>
+        <circle class="pulse" cx="262" cy="150" r="9" fill="#b4532a"/>
+        <text x="190" y="140" fill="#b4532a" font-weight="600">ramp needed</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<section id="origin">
+  <div class="wrap">
+    <div class="kicker">Origin and authorship</div>
+    <h2>Where this project comes from</h2>
+    <p class="sub">The hackathon work and this redevelopment are separate. The second does not inherit any result of the first.</p>
+    <div class="grid2">
+      <div class="card origin">
+        <h3>SIH1372 · Smart India Hackathon 2023</h3>
+        <p>The problem statement, provided by the Government of Jharkhand, asked for a higher-education ESG solution (<a href="https://www.tcetmumbai.in/SIH/2023/Software%20Problem%20Statements.pdf#page=8">2023 problem list, row 77</a>).</p>
+        <p>The earlier team project explored campus ESG engagement (historical repository <em>ESG / Harit Parisar</em>). That repository is not modified or reused here.</p>
+        <p><strong>Hackathon outcome:</strong> not recorded in this project's evidence register, so this site makes no claim about it.</p>
+      </div>
+      <div class="card new">
+        <h3>IITF Campus · independent redevelopment (December 2026)</h3>
+        <ul class="tight">
+          <li>New implementation, built with AI-assisted engineering (Claude Code) and maintained by <a href="https://github.com/sunnykumar-dev-105">sunnykumar-dev-105</a>.</li>
+          <li>Built on the preserved <em>SIH1372 Research 03</em> material: 13 public campus audits, one college's 24-measure portfolio, and the original reproduction scripts.</li>
+          <li>It has <strong>not won an award</strong> and has <strong>not been validated in a real institution</strong>.</li>
+          <li>It is not endorsed by any government body.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="kicker">Research</div>
+    <h2>Question, objectives and method</h2>
+    <p class="sub"><em>How can an institution choose and verify environmentally, socially and economically responsible improvements within real constraints, while protecting the services and educational outcomes for which it exists?</em></p>
+    <div class="grid3">
+      <div class="card"><h3>1 · Reproduce</h3><p>Recompute the paybacks and NPVs in 13 published campus energy audits from five Indian states, exactly. The scripts rerun unchanged and every output cell is compared on every CI run.</p></div>
+      <div class="card"><h3>2 · Compare selection rules</h3><p>Under the same capital ceiling, compare "shortest payback first" with an exact optimiser (CP-SAT, cross-checked with SciPy MILP) on one college's 24 quantified measures.</p></div>
+      <div class="card"><h3>3 · Protect education</h3><p>Add mandatory service floors: accessible routes, laboratory availability, water. Measure which plans become infeasible and what the protection costs.</p></div>
+      <div class="card"><h3>4 · Find what to verify</h3><p>Compute switching points: the assumption values at which the recommended package changes. Collect evidence where it actually changes the decision.</p></div>
+      <div class="card"><h3>5 · Close the loop</h3><p>Link every number to evidence (bills, photos, readings), with human confirmation and independent verification, so outcomes can be compared with projections.</p></div>
+      <div class="card"><h3>6 · Evaluate (planned)</h3><p>Matched-reviewer study: 12 reviewers in six pairs reviewing 12 fresh cases each, with blinded scoring. <strong>Not yet conducted.</strong></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap">
+    <div class="kicker">Verified findings</div>
+    <h2>What the computations show — and what they do not</h2>
+    <p class="sub">Every figure below is reproduced by the open-source code and checked in continuous integration. The labels say what kind of evidence each figure is.</p>
+    <p class="status"><span class="label pub">public data</span> <span class="label mod">modelled</span> <span class="label syn">fictional or synthetic</span> <span class="label unt">untested</span></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Finding</th><th>Value</th><th>Evidence type</th></tr></thead>
+        <tbody>
+          <tr><td>Audit fan-replacement proposals passing an illustrative 7-year payback screen (13 public audits, purposive sample)</td><td class="num">6 of 13</td><td><span class="label pub">public data</span> <span class="label mod">modelled</span></td></tr>
+          <tr><td>Of those six, proposals that fail when benefits are 25% lower</td><td class="num">2</td><td><span class="label mod">modelled</span></td></tr>
+          <tr><td>Feasible combinations of 24 measures under a ₹2 lakh ceiling and at most four measures (one Kerala engineering college)</td><td class="num">5,763</td><td><span class="label pub">public data</span></td></tr>
+          <tr><td>10-year NPV at 8%: exact optimum vs shortest-payback-first, same ceiling</td><td class="num">₹11,40,410 vs ₹10,59,501<br><b>+₹80,909</b></td><td><span class="label mod">modelled</span></td></tr>
+          <tr><td>At the matched lower ceiling (₹1,66,800), both methods choose the same package</td><td class="num">identical</td><td><span class="label mod">modelled</span></td></tr>
+          <tr><td>The better package depends on one canteen-lighting measure: it changes at 62.49% of projected saving</td><td class="num">≈ 414 h / yr</td><td><span class="label mod">modelled</span></td></tr>
+          <tr><td>Worked example with service floors (₹10 lakh): plan funds access route, lab repair, water and lighting; ₹7 lakh is infeasible</td><td class="num">₹9.4 lakh; short by ₹30,000</td><td><span class="label syn">fictional</span></td></tr>
+          <tr><td>Offline sync under 30% link failure, 500 records: idempotent protocol vs naive retry</td><td class="num">0 vs 81 duplicates</td><td><span class="label syn">simulation</span></td></tr>
+          <tr><td>An evidence-linked workflow improves decisions compared with a competent checklist</td><td class="num">—</td><td><span class="label unt">untested</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card"><h3>Limitations</h3><ul class="tight">
+        <li>The audit sample is purposive, not representative of Indian colleges. Inputs were transcribed manually and need second-reader checking.</li>
+        <li>Reproductions confirm arithmetic and optimisation, not the original authors' assumptions (hours, tariffs, prices).</li>
+        <li>NPV figures are projections under constant benefits, not observed savings.</li>
+        <li>OCR was tested only on generated, fictional documents. <strong>No accuracy on real bills is claimed.</strong></li>
+        <li>No real usage, adoption or impact of this software has been established. Not peer reviewed.</li>
+      </ul></div>
+      <div class="card"><h3>Research documentation</h3><ul class="tight">
+        <li><a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/RESEARCH.md">RESEARCH.md</a>: experiments, hypotheses, methods, limitations</li>
+        <li><a href="https://github.com/sunnykumar-dev-105/iitf-campus/tree/main/research/source">research/source</a>: the preserved original material and scripts</li>
+        <li><a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/docs/RESEARCH_SUMMARY.md">Research summary</a></li>
+        <li><a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/research/verify_reproduction.py">Strict reproduction verifier</a></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="software">
+  <div class="wrap">
+    <div class="kicker">Engineering</div>
+    <h2>What the software does</h2>
+    <p class="sub">The current release is the full institutional edition: Django REST API, React PWA and a Flutter Android app. A redesigned campus-centred edition is in progress (see <a href="/app/">App</a>).</p>
+    <div class="arch" aria-label="Architecture">
+      <div class="box"><b>React PWA</b>16 workspaces by role; offline queue and drafts bound to user, organisation and server</div>
+      <div class="box"><b>Flutter app</b>Students, teachers and maintenance staff; SQLite offline queue; photo-before-record ordering</div>
+      <div class="box"><b>Django REST API</b>Multi-tenant; capability-based roles; jurisdiction scoping; full audit trail</div>
+      <div class="box"><b>PostgreSQL + private storage</b>Evidence originals, fingerprints, retention</div>
+      <div class="box"><b>Evidence pipeline</b>Upload validation, duplicate detection, RapidOCR, human confirmation, independent verification</div>
+      <div class="box"><b>MissionGuard</b>Service floors for teaching, labs, access and water</div>
+      <div class="box"><b>Decision Studio</b>CP-SAT planner, explanations, Pareto view, sensitivity, infeasibility diagnosis, frozen and hashed inputs</div>
+      <div class="box"><b>Delivery and impact</b>Funded portfolios, Kanban, verified completion, outcomes vs projections</div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="kicker">Actual screenshots</div>
+    <h2>The running software</h2>
+    <p class="sub">These are captures of the real application on local development servers, not mockups. All people, places and figures are fictional sample data. Each caption names the version.</p>
+    <div class="gallery">
+      <figure><img src="/assets/screens/command-centre.webp" alt="Command Centre showing items needing attention" loading="lazy" width="1400" height="1087"><figcaption><b>Command Centre</b>What needs each role's attention, ordered by urgency.<span class="tag">v0.1.0 · desktop · local build · 27 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/decision-studio.webp" alt="Decision Studio plan with explanation of chosen projects" loading="lazy" width="1400" height="1540"><figcaption><b>Decision Studio</b>Optimal plan within budget and service floors, with the reason for each choice.<span class="tag">v0.1.0 · desktop · local build</span></figcaption></figure>
+      <figure><img src="/assets/screens/missionguard.webp" alt="MissionGuard board of protected educational services" loading="lazy" width="1400" height="1054"><figcaption><b>MissionGuard</b>Protected services and their current status.<span class="tag">v0.1.0 · desktop · local build</span></figcaption></figure>
+      <figure><img src="/assets/screens/evidence-ocr.webp" alt="Evidence confirmation with OCR fields beside the document, dark theme" loading="lazy" width="1400" height="1411"><figcaption><b>Evidence confirmation</b>OCR fields beside the original document; a person confirms or corrects each one.<span class="tag">v0.1.0 · desktop · dark theme · generated fictional bill</span></figcaption></figure>
+      <figure><img src="/assets/screens/research-lab.webp" alt="Research Lab reproducing the SIH1372 experiments" loading="lazy" width="1400" height="1136"><figcaption><b>Research Lab</b>Runs the reproductions and reports every reference check.<span class="tag">v0.1.0 · desktop · local build</span></figcaption></figure>
+      <figure><img src="/assets/screens/campus-explorer.webp" alt="Campus Explorer site hierarchy" loading="lazy" width="1400" height="875"><figcaption><b>Campus Explorer</b>Buildings, rooms, meters and assets in one hierarchy.<span class="tag">v0.1.0 · desktop · local build</span></figcaption></figure>
+      <figure><img src="/assets/screens/tablet-decisions.webp" alt="Decision Studio on a tablet-width screen" loading="lazy" width="820" height="902"><figcaption><b>Tablet layout</b>Decision Studio at 820 px.<span class="tag">v0.2.0 · tablet · automated UI audit</span></figcaption></figure>
+      <figure><img src="/assets/screens/mobile-report.webp" alt="Student problem report on a phone-width screen" loading="lazy" width="390" height="844" style="max-width:300px;margin:auto"><figcaption><b>Phone layout</b>A student reporting a campus problem at 390 px.<span class="tag">v0.2.0 · mobile web · automated UI audit</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <div class="kicker">Status</div>
+    <h2>Deployment and testing status</h2>
+    <p class="sub">As of 27 December 2026, release v0.2.0 (<a href="https://github.com/sunnykumar-dev-105/iitf-campus/commit/f4c27d9">f4c27d9</a>).</p>
+    <div class="stats">
+      <div class="stat"><div class="v">105</div><div class="k">backend tests passing (SQLite and PostgreSQL)</div></div>
+      <div class="stat"><div class="v">14 · 8</div><div class="k">web unit · end-to-end tests passing</div></div>
+      <div class="stat"><div class="v">10</div><div class="k">Flutter tests passing</div></div>
+      <div class="stat"><div class="v">6 / 6</div><div class="k">CI jobs green: backend, research, web, e2e, container, mobile</div></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card"><h3>Verified</h3><ul class="tight">
+        <li>Continuous integration on GitHub Actions: <a href="https://github.com/sunnykumar-dev-105/iitf-campus/actions/runs/52075494400">latest green run</a>.</li>
+        <li>Container image verified against PostgreSQL in CI: migrations, health, sign-in, evidence persistence, backup and restore.</li>
+        <li>Android app exercised on an <strong>emulator</strong>: offline report, reconnect, single sync.</li>
+        <li>UI checked automatically at desktop, tablet and phone widths for five roles.</li>
+      </ul></div>
+      <div class="card"><h3>Not yet done</h3><ul class="tight">
+        <li>No public live application yet. This website is the project page; <a href="/app/">/app</a> explains the status.</li>
+        <li>No testing on a physical phone, camera or QR scanner.</li>
+        <li>No public Android download (release signing pending).</li>
+        <li>No field study, real institution or real users.</li>
+      </ul></div>
+    </div>
+    <p class="note" style="margin-top:18px">Documentation: <a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/TEST_REPORT.md">Test report</a> · <a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/DEPLOYMENT.md">Deployment guide</a> · <a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/DECISIONS.md">Design decisions</a></p>
+  </div>
+</section>
+
+<section id="references">
+  <div class="wrap">
+    <div class="kicker">References</div>
+    <h2>Selected sources</h2>
+    <ul class="tight">
+      <li>Smart India Hackathon 2023 software problem statements, hosted by TCET (row 77, Jharkhand): <a href="https://www.tcetmumbai.in/SIH/2023/Software%20Problem%20Statements.pdf#page=8">PDF</a></li>
+      <li>Bureau of Energy Efficiency (India), <em>Guidelines for Financing Energy Efficiency Projects in India</em>: technical and financial appraisal: <a href="https://beeindia.gov.in/sites/default/files/Guidelines%20for%20Financing%20Energy%20Efficiency%20Projects%20in%20India.pdf#page=46">PDF</a></li>
+      <li>US DOE FEMP, <em>ESPC Project Development Resource Guide</em>: investment-grade review and interactive effects: <a href="https://www.energy.gov/sites/default/files/2025-09/femp-espc-project-development-resource-guide-2025.pdf#page=68">PDF</a></li>
+      <li>Building Simulation 2023, <em>Value of Information Analysis for rationalising information gathering in building energy analysis</em>: <a href="https://publications.ibpsa.org/conference/paper/?id=bs2023_1478">abstract</a></li>
+      <li>Full reference list with the 13 audit sources: <a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/research/source/references.csv">references.csv</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>IITF Campus · independent research extension of SIH1372 · fictional sample data · not an official or endorsed product</span>
+    <span><a href="https://github.com/sunnykumar-dev-105/iitf-campus">GitHub</a> · <a href="/app/">App</a> · <a href="/mobile/">Mobile</a> · <a href="https://github.com/sunnykumar-dev-105/post4planet">Sister project: Post4Planet</a></span>
+  </div>
+</footer>
+</body>
+</html>

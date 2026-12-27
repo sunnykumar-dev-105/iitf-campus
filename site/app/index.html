@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application status — IITF Campus</title>
+<meta name="description" content="The IITF Campus application is not yet publicly hosted. How to run it locally, and what is planned.">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="IITF Campus home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c7 0 12 5 12 12 0 8-7 13-12 14C10 28 4 23 4 15 4 8 9 3 16 3Z" fill="#1f4d3a"/><path d="M9 22c4-1 9-5 11-13" stroke="#8fbf7a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      IITF Campus
+    </a>
+    <nav class="main" aria-label="Sections">
+      <a class="opt" href="/#origin">Origin</a>
+      <a class="opt" href="/#research">Research</a>
+      <a href="/#findings">Findings</a>
+      <a class="opt" href="/#software">Software</a>
+      <a href="/#status">Status</a>
+      <a href="/app/">App</a>
+      <a href="/mobile/">Mobile</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section>
+  <div class="wrap">
+    <div class="kicker">Application</div>
+    <h1>The live application is not hosted yet</h1>
+    <p class="sub">This address is reserved for the working IITF Campus application. Until it runs on free hosting with a real backend and has been tested there, nothing here pretends to be live.</p>
+    <div class="status"><span class="chip warn">Status: not publicly hosted</span><span class="chip">Latest verified release: v0.2.0</span><span class="chip">Redesign: in progress</span></div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card"><h3>What exists today</h3><ul class="tight">
+        <li>The full institutional edition (Django REST API, React PWA, Flutter app) runs locally and in Docker. CI is green.</li>
+        <li>A built-in sample campus (fictional people and figures) for exploring every role.</li>
+        <li>The <a href="/#screens">screenshots</a> on the project page are captures of that build.</li>
+      </ul></div>
+      <div class="card"><h3>What is planned here</h3><ul class="tight">
+        <li>A campus-centred redesign: an interactive campus map, room and lab availability, accessibility monitoring, and separate workflows for administrators, facility staff, teachers and students.</li>
+        <li>Free hosting only. The Django and OR-Tools edition stays available as the reference implementation.</li>
+        <li>A clearly labelled local research workspace that works without a server and never presents local changes as synced.</li>
+      </ul></div>
+    </div>
+    <h2 style="margin-top:34px">Run it yourself</h2>
+    <p class="sub">Tested with Python 3.13 and Node 24 (the versions used in CI). Full instructions: <a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/README.md">README</a> and <a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/DEPLOYMENT.md">deployment guide</a>.</p>
+<pre><code>git clone https://github.com/sunnykumar-dev-105/iitf-campus.git
+cd iitf-campus
+python -m venv .venv &amp;&amp; .venv/Scripts/pip install -r backend/requirements-dev.txt   # .venv/bin on macOS/Linux
+cp .env.example .env
+cd backend &amp;&amp; python manage.py migrate &amp;&amp; python manage.py seed_demo &amp;&amp; python manage.py runserver
+# in a second terminal, from the repository root
+cd web &amp;&amp; npm ci &amp;&amp; npm run dev    # http://localhost:5173</code></pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>IITF Campus · independent research extension of SIH1372 · fictional sample data · not an official or endorsed product</span>
+    <span><a href="https://github.com/sunnykumar-dev-105/iitf-campus">GitHub</a> · <a href="/app/">App</a> · <a href="/mobile/">Mobile</a> · <a href="https://github.com/sunnykumar-dev-105/post4planet">Sister project: Post4Planet</a></span>
+  </div>
+</footer>
+</body>
+</html>

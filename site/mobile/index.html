@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile app — IITF Campus</title>
+<meta name="description" content="Status of the IITF Campus Android app: emulator-tested development build, no public download yet.">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="IITF Campus home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c7 0 12 5 12 12 0 8-7 13-12 14C10 28 4 23 4 15 4 8 9 3 16 3Z" fill="#1f4d3a"/><path d="M9 22c4-1 9-5 11-13" stroke="#8fbf7a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      IITF Campus
+    </a>
+    <nav class="main" aria-label="Sections">
+      <a class="opt" href="/#origin">Origin</a>
+      <a class="opt" href="/#research">Research</a>
+      <a href="/#findings">Findings</a>
+      <a class="opt" href="/#software">Software</a>
+      <a href="/#status">Status</a>
+      <a href="/app/">App</a>
+      <a href="/mobile/">Mobile</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section>
+  <div class="wrap">
+    <div class="kicker">Mobile</div>
+    <h1>The Android app</h1>
+    <p class="sub">A Flutter app for students, teachers and maintenance staff: report a campus problem, attach photos, and keep working offline. Reports are queued on the device and sent once, even if the connection drops mid-upload.</p>
+    <div class="status"><span class="chip">Flutter · Android</span><span class="chip ok">Tested on an Android emulator</span><span class="chip warn">No public download yet</span></div>
+    <div class="phones" style="margin-top:24px">
+      <figure><img src="/assets/screens/android-offline-places.webp" alt="Android app offline, choosing a campus place from the cached list" loading="lazy" width="420" height="937"><figcaption><b>Offline start</b>Signed in and places restored from the device cache.<span class="tag">v0.2.0 · Android emulator (API 35)</span></figcaption></figure>
+      <figure><img src="/assets/screens/android-saved-offline.webp" alt="Report saved offline and waiting to sync" loading="lazy" width="420" height="937"><figcaption><b>Saved offline</b>The report waits in the device queue.<span class="tag">v0.2.0 · Android emulator</span></figcaption></figure>
+      <figure><img src="/assets/screens/android-synced.webp" alt="Report synced after reconnecting" loading="lazy" width="420" height="937"><figcaption><b>Synced</b>After reconnecting, exactly one record on the server.<span class="tag">v0.2.0 · Android emulator</span></figcaption></figure>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card"><h3>Tested</h3><ul class="tight">
+        <li>10 automated Flutter tests (offline queue isolation, retry safety, photo dependencies); static analysis clean.</li>
+        <li>End to end on an emulator: offline start, report, reconnect, single sync.</li>
+      </ul></div>
+      <div class="card"><h3>Not tested yet</h3><ul class="tight">
+        <li>Camera, QR scanning and photo capture on a physical phone.</li>
+        <li>A signed release build. No APK is offered until one is built, signed and tested.</li>
+      </ul></div>
+    </div>
+    <h2 style="margin-top:34px">Try it today</h2>
+    <p class="sub">Build the development version from source: <code>cd mobile &amp;&amp; flutter run</code>, using the <a href="https://github.com/sunnykumar-dev-105/iitf-campus/tree/main/mobile">mobile folder on GitHub</a>. Instructions for installing the web app (PWA) will appear here once the <a href="/app/">live application</a> is hosted.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>IITF Campus · independent research extension of SIH1372 · fictional sample data · not an official or endorsed product</span>
+    <span><a href="https://github.com/sunnykumar-dev-105/iitf-campus">GitHub</a> · <a href="/app/">App</a> · <a href="/mobile/">Mobile</a> · <a href="https://github.com/sunnykumar-dev-105/post4planet">Sister project: Post4Planet</a></span>
+  </div>
+</footer>
+</body>
+</html>
