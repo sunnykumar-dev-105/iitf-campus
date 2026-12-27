@@ -2,6 +2,19 @@
 
 Last updated: 27 December 2026. Legend: ✅ implemented and tested · 🟡 implemented, partially tested or limited · ⏳ pending · ⛔ blocked on external action.
 
+## Cloud edition (28 December 2026)
+
+| Area | Status | Evidence |
+|---|---|---|
+| Supabase schema, RLS, workflows | ✅ tested | 23 DB tests on PGlite and PostgreSQL 17, 7 mutations caught: https://github.com/sunnykumar-dev-105/iitf-campus/actions/runs/52146233172 |
+| Campus-first web app at `/app/` with demo backend | ✅ tested | 146 unit tests, 27 browser journeys at 3 viewports in CI |
+| Packaged for Cloudflare Pages | ✅ built | `cloud/pages/out` (not committed) |
+| Uploaded to https://iitf-campus.pages.dev | ⛔ owner | re-upload `cloud/pages/out` (CLOUD.md step 4) |
+| Database applied to Supabase project xtvilbiqtiillfgiwyis | ⛔ owner | CLOUD.md step 1 |
+| Cloud sign-in against the real project | ⏳ unverified | needs steps 1–3 |
+| Flutter field redesign (Phase 4) | ⏳ pending | |
+| Physical-device testing | ⏳ pending | needs hardware |
+
 ## Release hardening (27 December 2026)
 
 | Area | Status | Evidence |

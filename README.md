@@ -6,6 +6,10 @@
 
 **Project website:** https://iitf-campus.pages.dev/ — research summary, findings, screenshots and status. `https://iitf-campus.pages.dev/app/` is reserved for the working application and currently explains its status; it is not yet a live application. Sister project: [Post4Planet](https://post4planet.pages.dev/).
 
+## Cloud edition (v0.3 preview)
+
+A campus-first web app for free hosting lives in `cloud/` and is served at https://iitf-campus.pages.dev/app/ once uploaded. Its public form is a fictional demo that runs in your browser; a Supabase workspace appears only after an administrator connects one. See [CLOUD.md](CLOUD.md).
+
 ![Command Centre](docs/screenshots/01-command-centre.png)
 
 ## What it does

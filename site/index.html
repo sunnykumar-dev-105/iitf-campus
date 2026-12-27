@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="kicker">Engineering</div>
     <h2>What the software does</h2>
-    <p class="sub">The current release is the full institutional edition: Django REST API, React PWA and a Flutter Android app. A redesigned campus-centred edition is in progress (see <a href="/app/">App</a>).</p>
+    <p class="sub">The reference release is the full institutional edition: Django REST API, React PWA and a Flutter Android app. The campus-centred cloud edition is at <a href="/app/">/app/</a>: a fictional demo campus runs entirely in your browser and keeps working offline. A cloud workspace (Supabase) appears only after an administrator connects one.</p>
     <div class="arch" aria-label="Architecture">
       <div class="box"><b>React PWA</b>16 workspaces by role; offline queue and drafts bound to user, organisation and server</div>
       <div class="box"><b>Flutter app</b>Students, teachers and maintenance staff; SQLite offline queue; photo-before-record ordering</div>
@@ -198,9 +198,10 @@
         <li>Container image verified against PostgreSQL in CI: migrations, health, sign-in, evidence persistence, backup and restore.</li>
         <li>Android app exercised on an <strong>emulator</strong>: offline report, reconnect, single sync.</li>
         <li>UI checked automatically at desktop, tablet and phone widths for five roles.</li>
+        <li>Cloud edition: browser journeys at three widths (accessibility, in-browser OCR, offline) and database access-control tests on PostgreSQL 17 in CI.</li>
       </ul></div>
       <div class="card"><h3>Not yet done</h3><ul class="tight">
-        <li>No public live application yet. This website is the project page; <a href="/app/">/app</a> explains the status.</li>
+        <li>No public cloud workspace with real users: <a href="/app/">/app/</a> runs a fictional demo in your browser only.</li>
         <li>No testing on a physical phone, camera or QR scanner.</li>
         <li>No public Android download (release signing pending).</li>
         <li>No field study, real institution or real users.</li>

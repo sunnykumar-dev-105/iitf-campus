@@ -1,5 +1,13 @@
 # Decisions — IITF Campus
 
+## Cloud edition (v0.3)
+
+- **Publishable key only; the database decides.** The browser never holds a privileged key. Every rule (scope, capability, segregation of duties) is enforced in RLS and SECURITY DEFINER functions with `search_path = ''`; the UI hides actions only for convenience.
+- **Demo in the browser, not a public shared workspace.** A shared public database would invite abuse and anonymous admin actions. The demo mirrors the SQL rules in IndexedDB and is tested against the same scenarios.
+- **Exact solver in the browser, exact check on the server.** Postgres cannot run CP-SAT on the free tier; the server re-evaluates the submitted selection on a hashed snapshot and records optimality only as the solver's claim.
+- **Explicit Pages rewrites.** Pages applies `_redirects` even when a file exists, so client routes are listed one by one (parametric routes become a splat under their own prefix).
+- **Self-hosted OCR.** tesseract.js and its model are served from the same origin so no image goes to a third party; results are suggestions a person must confirm.
+
 Each entry: decision · reason · consequence.
 
 1. **One Django application serving API and PWA.** Institutional load is small; one container is the cheapest to host and operate. Consequence: no CORS, same-origin cookies, single deploy.

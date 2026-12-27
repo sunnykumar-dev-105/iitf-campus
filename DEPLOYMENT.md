@@ -1,5 +1,9 @@
 # Deployment — IITF Campus
 
+## Cloud edition on free hosting
+
+Cloudflare Pages (website + `/app/`) and Supabase Free. Owner steps, free-tier limits and pausing: [CLOUD.md](CLOUD.md#owner-setup-once-per-project-nothing-here-needs-payment).
+
 Status: **not deployed.** The image, configuration and checks below are prepared. Deploying needs a hosting account chosen and authorised by the owner; no paid service or new account has been set up.
 
 ## Public project website (Cloudflare Pages)

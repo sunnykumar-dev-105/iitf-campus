@@ -1,5 +1,9 @@
 # Test report — IITF Campus
 
+## Cloud edition (28 December 2026, commit ad2123d)
+
+CI run: https://github.com/sunnykumar-dev-105/iitf-campus/actions/runs/52146233172 — all jobs green, including `cloud-db` (PGlite and PostgreSQL 17, 23 tests; 7 mutations caught) and `cloud-app` (typecheck, 146 unit tests, build, Pages package, 27 Playwright journeys at phone, tablet and desktop widths with axe and real in-browser OCR). Not covered: the real Supabase project (not yet configured), physical devices.
+
 Environment: Windows 11, Python 3.14.7, Node 24.15, Flutter 3.24.5 / Dart 3.5.4, Chromium (Playwright 1.66). Run on 26–27 December 2026. All numbers below are from actual runs.
 
 
