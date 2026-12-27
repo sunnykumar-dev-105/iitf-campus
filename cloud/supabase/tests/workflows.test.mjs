@@ -173,12 +173,12 @@ test('plans are re-checked by the server and approval reserves budget atomically
   const submit = (sel, claimed, hash = snap.hash, user = A.u.manager) =>
     t.q(user, 'select public.submit_plan($1, $2, $3, $4, $5, $6) as id', [p.scenario, sel, hash, 'test', 'optimal', claimed]);
 
-  await rejects(submit([p.ledA, p.solar], npv(700000, 195000)), /falls below its floor/);
-  await rejects(submit([p.ramp, p.ledA, p.ledB], 0), /two alternatives/);
-  await rejects(submit([p.ramp, p.ledA, p.solar], npv(1000000, 195000)), /exceeds budget/);
+  await rejects(submit([p.ledA, p.solar], npv(700000, 195000)), /rejected by server check: .*falls below its floor/);
+  await rejects(submit([p.ramp, p.ledA, p.ledB], 0), /rejected by server check: .*two alternatives/);
+  await rejects(submit([p.ramp, p.ledA, p.solar], npv(1000000, 195000)), /rejected by server check: .*capital exceeds budget/);
   await rejects(submit([p.ramp, p.ledA], 12345), /does not match/);
   await rejects(submit([p.ramp, p.ledA], npv(550000, 90000), 'f'.repeat(64)), /changed after you solved/);
-  await rejects(submit([p.ramp, uuid()], 0), /not ready/);
+  await rejects(submit([p.ramp, uuid()], 0), /rejected by server check: .*not ready/);
 
   const claimed = npv(550000, 90000);
   const [{ id: plan }] = await submit([p.ramp, p.ledA], claimed);

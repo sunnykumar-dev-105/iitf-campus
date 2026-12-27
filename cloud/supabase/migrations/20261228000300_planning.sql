@@ -193,7 +193,7 @@ declare
 begin
   af := case when r = 0 then n else (1 - power(1 + r, -n)) / r end;
   if (select count(*) from unnest(p_selected)) <> (select count(distinct x) from unnest(p_selected) x) then
-    v_fail := v_fail || 'duplicate measure in selection';
+    v_fail := v_fail || 'duplicate measure in selection'::text;
   end if;
   for o in select value from jsonb_array_elements(p_inputs -> 'options') loop
     if (o ->> 'id')::uuid = any (p_selected) then
@@ -213,10 +213,10 @@ begin
       v_fail := v_fail || ('mandatory measure "' || (o ->> 'title') || '" is missing');
     end if;
   end loop;
-  if cardinality(v_ids) <> cardinality(p_selected) then v_fail := v_fail || 'selection contains measures that are not ready in this scenario'; end if;
-  if (sc ->> 'budget') is not null and v_cap > (sc ->> 'budget')::numeric then v_fail := v_fail || 'capital exceeds budget'; end if;
-  if (sc ->> 'staff_hours') is not null and v_staff > (sc ->> 'staff_hours')::int then v_fail := v_fail || 'staff hours exceed capacity'; end if;
-  if (sc ->> 'max_projects') is not null and cardinality(v_ids) > (sc ->> 'max_projects')::int then v_fail := v_fail || 'too many measures'; end if;
+  if cardinality(v_ids) <> cardinality(p_selected) then v_fail := v_fail || 'selection contains measures that are not ready in this scenario'::text; end if;
+  if (sc ->> 'budget') is not null and v_cap > (sc ->> 'budget')::numeric then v_fail := v_fail || 'capital exceeds budget'::text; end if;
+  if (sc ->> 'staff_hours') is not null and v_staff > (sc ->> 'staff_hours')::int then v_fail := v_fail || 'staff hours exceed capacity'::text; end if;
+  if (sc ->> 'max_projects') is not null and cardinality(v_ids) > (sc ->> 'max_projects')::int then v_fail := v_fail || 'too many measures'::text; end if;
   for rule in select value from jsonb_array_elements(p_inputs -> 'rules') loop
     achieved := (rule ->> 'baseline')::numeric + coalesce((
       select sum(coalesce((op -> 'service' ->> (rule ->> 'id'))::numeric, 0))
