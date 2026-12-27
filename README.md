@@ -4,6 +4,8 @@
 
 > Research and engineering extension of the team project for **SIH1372** (Smart India Hackathon 2023, Government of Jharkhand higher-education ESG challenge). The original hackathon result belongs to that team project; this repository is a new, independently developed implementation. The software described here has **not** won an award and has **not** been validated in a real institution.
 
+**Project website:** https://iitf-campus.pages.dev/ — research summary, findings, screenshots and status. `https://iitf-campus.pages.dev/app/` is reserved for the working application and currently explains its status; it is not yet a live application. Sister project: [Post4Planet](https://post4planet.pages.dev/).
+
 ![Command Centre](docs/screenshots/01-command-centre.png)
 
 ## What it does

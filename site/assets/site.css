@@ -45,7 +45,7 @@ nav.main a:hover, nav.main a[aria-current="page"] { background: var(--sky); colo
 /* Sections */
 section { padding: 56px 0; border-top: 1px solid var(--line); }
 section h2 { font: 600 clamp(28px, 3.4vw, 38px)/1.15 var(--serif); margin: 0 0 8px; }
-section .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--clay); font-weight: 700; }
+section .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: #953f1c; font-weight: 700; }
 section p.sub { color: var(--muted); max-width: 46em; margin-top: 0; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -101,3 +101,4 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space
 code { font-size: 14px; background: var(--paper-2); padding: 1px 6px; border-radius: 6px; }
 pre { background: #18261e; color: #e8f2ea; padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
 @media (prefers-reduced-motion: no-preference) { .campus-art svg .pulse { animation: pulse 3.2s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .35; } } }
+pre code { background: none; padding: 0; border-radius: 0; color: inherit; font-size: inherit; }

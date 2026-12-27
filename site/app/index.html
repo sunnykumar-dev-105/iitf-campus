@@ -35,7 +35,8 @@
     <h1>The live application is not hosted yet</h1>
     <p class="sub">This address is reserved for the working IITF Campus application. Until it runs on free hosting with a real backend and has been tested there, nothing here pretends to be live.</p>
     <div class="status"><span class="chip warn">Status: not publicly hosted</span><span class="chip">Latest verified release: v0.2.0</span><span class="chip">Redesign: in progress</span></div>
-    <div class="grid2" style="margin-top:22px">
+    <h2 style="margin-top:26px">Current status</h2>
+    <div class="grid2">
       <div class="card"><h3>What exists today</h3><ul class="tight">
         <li>The full institutional edition (Django REST API, React PWA, Flutter app) runs locally and in Docker. CI is green.</li>
         <li>A built-in sample campus (fictional people and figures) for exploring every role.</li>
@@ -49,7 +50,7 @@
     </div>
     <h2 style="margin-top:34px">Run it yourself</h2>
     <p class="sub">Tested with Python 3.13 and Node 24 (the versions used in CI). Full instructions: <a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/README.md">README</a> and <a href="https://github.com/sunnykumar-dev-105/iitf-campus/blob/main/DEPLOYMENT.md">deployment guide</a>.</p>
-<pre><code>git clone https://github.com/sunnykumar-dev-105/iitf-campus.git
+<pre tabindex="0" role="region" aria-label="Commands to run the application locally"><code>git clone https://github.com/sunnykumar-dev-105/iitf-campus.git
 cd iitf-campus
 python -m venv .venv &amp;&amp; .venv/Scripts/pip install -r backend/requirements-dev.txt   # .venv/bin on macOS/Linux
 cp .env.example .env
@@ -63,7 +64,7 @@ cd web &amp;&amp; npm ci &amp;&amp; npm run dev    # http://localhost:5173</code
 <footer>
   <div class="wrap">
     <span>IITF Campus · independent research extension of SIH1372 · fictional sample data · not an official or endorsed product</span>
-    <span><a href="https://github.com/sunnykumar-dev-105/iitf-campus">GitHub</a> · <a href="/app/">App</a> · <a href="/mobile/">Mobile</a> · <a href="https://github.com/sunnykumar-dev-105/post4planet">Sister project: Post4Planet</a></span>
+    <span><a href="https://github.com/sunnykumar-dev-105/iitf-campus">GitHub</a> · <a href="/app/">App</a> · <a href="/mobile/">Mobile</a> · <a href="https://post4planet.pages.dev/">Sister project: Post4Planet</a></span>
   </div>
 </footer>
 </body>
