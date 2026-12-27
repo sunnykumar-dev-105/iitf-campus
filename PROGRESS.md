@@ -2,6 +2,23 @@
 
 Last updated: 27 December 2026. Legend: ✅ implemented and tested · 🟡 implemented, partially tested or limited · ⏳ pending · ⛔ blocked on external action.
 
+## Release hardening (27 December 2026)
+
+| Area | Status | Evidence |
+|---|---|---|
+| CI failures from the first push | ✅ fixed | all 6 jobs green: https://github.com/sunnykumar-dev-105/iitf-campus/actions/runs/52073321823 |
+| Research reproduction (strict, cell for cell) | ✅ | CI `research` job |
+| Offline queue isolation (web + Flutter) by user, organisation, server; recovery; photo dependency | ✅ | Vitest 14, flutter test 10, emulator check |
+| Mobile offline start (profile and place cache) | ✅ | emulator check (found and fixed) |
+| Public sample workspace guard | ✅ | `test_demo_security.py`; off by default, read-only when enabled |
+| Security and integrity regression | ✅ | `test_integrity.py`, purge files test |
+| OCR robustness on synthetic documents | ✅ behaviour only | `test_ocr_robustness.py`; no accuracy claim |
+| Container integration incl. backup/restore | ✅ in CI | `deploy/ci_integration.sh` |
+| Flutter analyze, test, debug APK in CI | ✅ | CI `mobile` job, APK artifact |
+| UI audit at 3 viewports | ✅ | inspector incl. dead-control check; `docs/screenshots/audit/` |
+| Physical device, PWA install on phone | ⏳ | owner or tester with hardware |
+| Public deployment | ⛔ | needs the owner's choice of host and account (DEPLOYMENT.md) |
+
 ## Milestones
 
 | Milestone | Status |
@@ -14,7 +31,7 @@ Last updated: 27 December 2026. Legend: ✅ implemented and tested · 🟡 imple
 | M5 Execution, projects, tasks, impact | ✅ |
 | M6 Student and mobile experiences | ✅ web + Flutter (Android debug APK built; not run on a physical device) |
 | M7 Integration, UX refinement, tests | ✅ automated inspection at 3 viewports × 5 roles; e2e passing |
-| M8 Deployment preparation | 🟡 Dockerfile/Compose/CI written; Docker build not run locally (Docker not installed); not deployed |
+| M8 Deployment preparation | ✅ image verified in CI against PostgreSQL (persistence, backup/restore); not deployed |
 
 ## Capability inventory
 
@@ -46,14 +63,14 @@ Last updated: 27 December 2026. Legend: ✅ implemented and tested · 🟡 imple
 | Web offline queue, drafts, auto-sync | ✅ | Vitest + Playwright offline e2e |
 | Flutter app: login, report, capture, missions, work orders, QR, sync queue | 🟡 | `flutter test` (queue/sync logic) passes, APK builds; UI not exercised on a device or emulator |
 | PWA installability | 🟡 | manifest + service worker generated; install not tested on a phone |
-| Docker / PostgreSQL | 🟡 | CI runs tests on PostgreSQL; local Docker build not verified |
+| Docker / PostgreSQL | ✅ | CI backend tests on PostgreSQL; CI container integration job |
 | Deployment to a public host | ⛔ | needs the owner's hosting account (see DEPLOYMENT.md) |
-| Push to GitHub | ⛔/🟡 | see final handoff; `gh` was not authenticated in the build environment |
+| Push to GitHub | ✅ | pushed to `main`; CI green |
 
 ## Known gaps and next steps
 
-1. Run the Flutter app on an emulator/device and add widget tests for the main screens.
-2. Verify `docker compose up` and the CI workflow on GitHub.
+1. Test the Flutter app on a physical device (camera, QR, photo upload) and add widget tests for the main screens.
+2. Run `docker compose up` on the chosen host (the image is verified in CI; Compose itself was not run locally because Docker is not installed here).
 3. Replace illustrative emission factors with the current official values when an institution adopts the system.
 4. E-mail delivery for invitations and notifications (currently in-app; invitation links are shared manually).
 5. Optional: Celery worker for very large PDFs (current OCR is synchronous, ~1.7 s per page on the build machine).

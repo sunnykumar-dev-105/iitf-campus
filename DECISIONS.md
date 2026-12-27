@@ -23,3 +23,20 @@ Each entry: decision · reason · consequence.
 19. **Flutter dependency pins for Flutter 3.24.5**: `connectivity_plus` 6.x (7.x needs a newer Flutter Gradle plugin); AGP 8.7.3, Gradle 8.10.2, Kotlin 2.0.21, compileSdk 36 (CameraX 1.5 requirements).
 20. **No licence chosen.** Selecting a licence is the author's decision; the README says so.
 21. **Shared engineering with Post4Planet.** The core (tenancy, evidence pipeline, optimizer, delivery, sync) was written here first and adapted for Post4Planet with attribution; the products keep separate domains, datasets, hypotheses and tests.
+
+## Release hardening (27 December 2026)
+
+22. **Strict research verification instead of `git diff`.** The original scripts run unchanged in a temporary copy. Every output cell must match the committed CSV exactly, with no numeric tolerance. CRLF and BOM differences are reported but do not fail, because they depend on checkout settings, not on the research. Committed evidence is restored to its original bytes.
+23. **Offline items belong to a user, an organisation and a server.**
+   - Items are never sent under another identity.
+   - Items without an owner (from before this change) are kept and must be claimed explicitly.
+   - A 401 stops syncing without deleting anything.
+   - Records that depend on a photo wait for the server to acknowledge it, and are blocked if the photo is refused.
+24. **Sample workspace: read-only by default, not disposable per visitor.**
+   - Per-visitor workspaces would mean seeding (with OCR) on every visit.
+   - A read-only shared sample plus a sandbox mode with limits and scheduled resets gives the same protection at a fraction of the cost.
+   - The guard is middleware, so it covers every endpoint, including function views and bearer tokens.
+25. **Organisation purge deletes files after commit.** Resets and deletions must not leave documents on disk. Deleting after commit means a rolled-back purge never loses files.
+26. **Cache only what the field form needs.** The mobile app caches the signed-in profile and the place list, per server, organisation and user, so reporting works after an offline start. Nothing else is cached, and the cache is cleared on sign-out or session expiry.
+27. **Container checks report through annotations.** GitHub job logs need sign-in to read, so `ci_integration.sh` reports failures and the application log tail as workflow annotations.
+

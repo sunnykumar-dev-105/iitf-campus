@@ -10,7 +10,7 @@ Start a session by reading `PROGRESS.md` (state and next steps) and `DECISIONS.m
 cd backend
 python manage.py migrate && python manage.py seed_demo [--reset]   # fictional sample workspace
 python manage.py runserver                                          # :8000
-pytest -o addopts=""                                                # 74 tests, ~3 min (real OCR + CP-SAT)
+pytest -o addopts=""                                                # 105 tests, ~3 min (real OCR + CP-SAT)
 ruff check apps config
 python manage.py run_maintenance                                    # escalations + retention purge
 
@@ -27,6 +27,8 @@ cd mobile && flutter analyze && flutter test && flutter build apk --debug
 
 On Windows set `PYTHONIOENCODING=utf-8` when scripts print ₹ or ≥.
 
+CI (`.github/workflows/ci.yml`): backend (PostgreSQL), research verifier, web, e2e, container integration (`deploy/ci_integration.sh`), Flutter.
+
 ## Rules that matter
 
 - **Tenancy**: every model has `organization`; every viewset extends `apps.core.permissions.OrgScopedViewSet`; serializers extend `OrgSerializer`, which restricts related-object querysets to the caller's organization. Never query a tenant model without an organization filter.
@@ -38,3 +40,5 @@ On Windows set `PYTHONIOENCODING=utf-8` when scripts print ₹ or ≥.
 - **QR codes** carry opaque tags only; never fetch URLs from codes or devices.
 - Research reproductions must keep passing their reference checks (`tests/test_research.py`). Do not edit `research/source`.
 - Do not commit `.env`, `backend/db.sqlite3`, `backend/private_storage/`, or real personal documents.
+- Public sample workspace rules live in `apps/core/demo.py` (read-only by default outside DEBUG). Keep new privileged endpoints in its `PRIVILEGED` list.
+- Offline queues (web `src/lib/offline.ts`, Flutter `lib/queue.dart`) are scoped by user, organisation and server; never send an item outside its scope.

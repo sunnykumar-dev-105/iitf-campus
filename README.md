@@ -46,18 +46,19 @@ cd backend && python manage.py migrate && python manage.py seed_demo && python m
 cd web && npm ci && npm run dev    # http://localhost:5173
 ```
 
-On the sign-in page, choose a role under **Explore the sample campus**. Everything in the sample workspace is fictional. To start a real, empty workspace choose **Set up a workspace**.
+On the sign-in page, choose a role under **Explore the sample campus**. Everything in the sample workspace is fictional. The sample is available in development (`DJANGO_DEBUG=1`); in production it is off unless `DEMO_WORKSPACE_ENABLED=1`, and then read-only (see DEPLOYMENT.md). To start a real, empty workspace choose **Set up a workspace**.
 
 Production-like stack: `docker compose up --build` (PostgreSQL + app on :8000). See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Tests
 
-| Suite | Command | Result (26 Dec 2026) |
+| Suite | Command | Result (27 Dec 2026) |
 |---|---|---|
-| Backend (pytest, SQLite) | `cd backend && pytest -o addopts=""` | 74 passed |
-| Web unit (Vitest) | `cd web && npm test` | 6 passed |
+| Backend (pytest, SQLite) | `cd backend && pytest -o addopts=""` | 105 passed |
+| Web unit (Vitest) | `cd web && npm test` | 14 passed |
 | End-to-end (Playwright, desktop + mobile) | `cd web && npx playwright test` | 8 passed |
-| Mobile (flutter test) | `cd mobile && flutter test` | 4 passed |
+| Mobile (flutter test) | `cd mobile && flutter test` | 10 passed |
+| GitHub Actions (PostgreSQL, research verifier, e2e, container integration, Flutter) | `.github/workflows/ci.yml` | all jobs green |
 | Research reproduction | Research Lab or `pytest tests/test_research.py` | 39/39 reference checks match |
 
 Details, including what was **not** verified, are in [TEST_REPORT.md](TEST_REPORT.md).
