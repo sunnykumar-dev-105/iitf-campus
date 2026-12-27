@@ -303,11 +303,11 @@ def test_dashboard_prorates_and_emissions_use_factors(campus):
 def test_spreadsheet_import_preview_commit_undo(campus):
     fm = campus["facility_manager"]
     site(campus, "IMP")
-    csv_bytes = ("site_code,indicator_code,period_start,period_end,value,unit\n"
-                 "IMP,ENV.ELEC.GRID,2026-01-01,2026-01-31,1000,kWh\n"
-                 "IMP,ENV.ELEC.GRID,2026-01-01,2026-01-31,1000,kWh\n"
-                 "NOPE,ENV.ELEC.GRID,2026-02-01,2026-02-28,10,kWh\n"
-                 "IMP,ENV.ELEC.GRID,2026-03-01,2026-03-31,,kWh\n").encode()
+    csv_bytes = (b"site_code,indicator_code,period_start,period_end,value,unit\n"
+                 b"IMP,ENV.ELEC.GRID,2026-01-01,2026-01-31,1000,kWh\n"
+                 b"IMP,ENV.ELEC.GRID,2026-01-01,2026-01-31,1000,kWh\n"
+                 b"NOPE,ENV.ELEC.GRID,2026-02-01,2026-02-28,10,kWh\n"
+                 b"IMP,ENV.ELEC.GRID,2026-03-01,2026-03-31,,kWh\n")
     ev = fm.post("/api/evidence/", {"file": SimpleUploadedFile("r.csv", csv_bytes, content_type="text/csv"), "kind": "spreadsheet"}, fmt="multipart").json()
     prev = fm.post("/api/readings-import/", {"evidence": ev["id"]}).json()
     assert (prev["rows_valid"], prev["rows_duplicate"], prev["rows_error"]) == (1, 1, 2)
