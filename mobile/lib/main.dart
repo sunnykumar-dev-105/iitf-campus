@@ -3,9 +3,12 @@ import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqflite.dart' show getDatabasesPath;
 
 import 'api.dart';
+import 'cloud/cloud_app.dart';
 import 'queue.dart';
 import 'screens.dart';
 
@@ -43,6 +46,9 @@ class AppState extends ChangeNotifier {
   List<String> get roles => ((membership?['roles'] as List?) ?? []).cast<String>();
   bool can(String cap) => ((membership?['capabilities'] as List?) ?? []).contains(cap);
   bool sessionExpired = false;
+
+  /// Switches to the cloud edition (set by the root widget).
+  VoidCallback? onCloudEdition;
 
   /// Offline items are bound to this user, organization and server; null when signed out.
   QueueScope? get scope => me == null || api.org == null ? null : QueueScope(user: '${me!['id']}', org: api.org!, server: api.baseUrl);
@@ -174,13 +180,55 @@ class AppState extends ChangeNotifier {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final state = AppState(Api(), await OfflineQueue.open());
-  await state.start();
-  runApp(IitfApp(state: state));
+  final queue = await OfflineQueue.open();
+  final edition = (await SharedPreferences.getInstance()).getString('edition') ?? 'cloud';
+  final pendingDir = p.join(await getDatabasesPath(), 'pending-evidence');
+  runApp(IitfCampus(queue: queue, pendingDir: pendingDir, edition: edition));
 }
 
-class IitfApp extends StatelessWidget {
-  const IitfApp({super.key, required this.state});
+/// Two editions share one offline queue (items are scoped per account, workspace and server):
+/// cloud (Supabase workspace, the default) and server (self-hosted Django API).
+class IitfCampus extends StatefulWidget {
+  const IitfCampus({super.key, required this.queue, required this.pendingDir, required this.edition});
+  final OfflineQueue queue;
+  final String pendingDir;
+  final String edition;
+  @override
+  State<IitfCampus> createState() => _IitfCampusState();
+}
+
+class _IitfCampusState extends State<IitfCampus> {
+  late String edition = widget.edition;
+  AppState? server;
+
+  Future<void> choose(String e) async {
+    await (await SharedPreferences.getInstance()).setString('edition', e);
+    if (e == 'server' && server == null) {
+      final s = AppState(Api(), widget.queue)..onCloudEdition = () => choose('cloud');
+      await s.start();
+      server = s;
+    }
+    if (mounted) setState(() => edition = e);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (edition == 'server') choose('server');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (edition == 'server') {
+      final s = server;
+      return s == null ? const MaterialApp(home: Scaffold(body: Center(child: CircularProgressIndicator()))) : IitfServerApp(state: s);
+    }
+    return CloudRoot(queue: widget.queue, pendingDir: widget.pendingDir, onServerEdition: () => choose('server'));
+  }
+}
+
+class IitfServerApp extends StatelessWidget {
+  const IitfServerApp({super.key, required this.state});
   final AppState state;
 
   @override

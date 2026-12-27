@@ -2,7 +2,7 @@
 
 ## Cloud edition (28 December 2026, commit ad2123d)
 
-CI run: https://github.com/sunnykumar-dev-105/iitf-campus/actions/runs/52146233172 — all jobs green, including `cloud-db` (PGlite and PostgreSQL 17, 23 tests; 7 mutations caught) and `cloud-app` (typecheck, 146 unit tests, build, Pages package, 27 Playwright journeys at phone, tablet and desktop widths with axe and real in-browser OCR). Not covered: the real Supabase project (not yet configured), physical devices.
+CI run: https://github.com/sunnykumar-dev-105/iitf-campus/actions/runs/52146233172 — all jobs green, including `cloud-db` (PGlite and PostgreSQL 17, 23 tests; 7 mutations caught) and `cloud-app` (typecheck, 146 unit tests, build, Pages package, 27 Playwright journeys at phone, tablet and desktop widths with axe and real in-browser OCR). Flutter field app (local, Flutter 3.24.5): `flutter analyze` clean, **21 passed** (10 existing queue tests plus 11 new: campus tree and roll-up, reading rules (missing ≠ zero, 92-day limit), bill OCR parity, key and tag checks, photo-before-record ordering and idempotent retry, duplicate reading → "already recorded", student reading refused by the server, and four widget journeys (student private report with photo, student mission submission, staff meter reading with OCR confirmation plus offline/online repair, finance role navigation)), `flutter build apk --debug` succeeds. Not covered: the real Supabase project (not yet configured), physical devices, and an emulator run of the cloud edition.
 
 Environment: Windows 11, Python 3.14.7, Node 24.15, Flutter 3.24.5 / Dart 3.5.4, Chromium (Playwright 1.66). Run on 26–27 December 2026. All numbers below are from actual runs.
 

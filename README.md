@@ -36,7 +36,7 @@ IITF Campus runs the whole improvement cycle in one place:
 | Research Lab | Reproducible experiments with dataset provenance, parameters, reference checks and exports |
 | Reports · Administration | Versioned evidence-linked reports (PDF / CSV / JSON), members, roles, jurisdictions, invitations, audit log |
 
-A **Flutter app** gives students, teachers and maintenance staff a focused mobile experience: report problems with photos, submit missions, capture evidence, scan asset QR codes and work through repair orders, all with an SQLite offline queue.
+A **Flutter app** gives students, teachers and maintenance staff a focused mobile experience: report problems with photos, submit missions, capture evidence, scan asset QR codes and work through repair orders, all with an SQLite offline queue. It now opens in the cloud edition (place-first: find or scan a room, then report, record or check; see [CLOUD.md](CLOUD.md#field-app-flutter-cloud-edition)).
 
 ## Try it locally
 
@@ -63,7 +63,7 @@ Production-like stack: `docker compose up --build` (PostgreSQL + app on :8000). 
 | Backend (pytest, SQLite) | `cd backend && pytest -o addopts=""` | 105 passed |
 | Web unit (Vitest) | `cd web && npm test` | 14 passed |
 | End-to-end (Playwright, desktop + mobile) | `cd web && npx playwright test` | 8 passed |
-| Mobile (flutter test) | `cd mobile && flutter test` | 10 passed |
+| Mobile (flutter test) | `cd mobile && flutter test` | 21 passed |
 | GitHub Actions (PostgreSQL, research verifier, e2e, container integration, Flutter) | `.github/workflows/ci.yml` | all jobs green |
 | Research reproduction | Research Lab or `pytest tests/test_research.py` | 39/39 reference checks match |
 

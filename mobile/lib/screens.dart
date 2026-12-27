@@ -52,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
           Icon(Icons.eco, size: 48, color: Theme.of(context).colorScheme.primary),
           const SizedBox(height: 12),
           Text('IITF Campus', style: Theme.of(context).textTheme.headlineMedium),
-          const Text('Report problems, capture evidence and join verified green missions.'),
+          const Text('Server edition: report problems, capture evidence and join verified green missions on a self-hosted IITF Campus server.'),
           const SizedBox(height: 24),
           if (AppScope.of(context).sessionExpired) const Card(child: ListTile(leading: Icon(Icons.lock_clock), title: Text('Your session expired. Sign in again; items saved on this phone are kept and sent only for your account.'))),
           TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email')),
@@ -70,6 +70,10 @@ class _LoginScreenState extends State<LoginScreen> {
             for (final r in const [['student', 'Student'], ['teacher', 'Teacher'], ['maintenance', 'Maintenance'], ['facility_manager', 'Facility manager']])
               OutlinedButton(onPressed: busy ? null : () => _run((api) => api.post('/auth/demo/', {'role': r[0], 'mode': 'token'})), child: Text(r[1])),
           ]),
+          if (AppScope.of(context).onCloudEdition != null) ...[
+            const SizedBox(height: 24),
+            TextButton(onPressed: AppScope.of(context).onCloudEdition, child: const Text('Use a cloud campus workspace instead')),
+          ],
         ]),
       ),
     );
