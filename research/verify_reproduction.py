@@ -8,7 +8,7 @@ overwritten). Every output CSV is then compared with the committed file:
   because they depend on how a checkout stores text, not on the research.
 * Any other difference fails and is printed with file, row and column.
 
-Usage: python research/verify_reproduction.py            (exit code 0 = reproduced)
+Usage: python research/verify_reproduction.py [--require-crosscheck]   (exit code 0 = reproduced)
 """
 from __future__ import annotations
 
@@ -80,7 +80,10 @@ def main() -> int:
                 print(cross.stderr)
                 failures.append("crosscheck.py failed")
         except ImportError:
-            print("NOTE: NumPy/SciPy not installed; crosscheck.py not run (it is run in CI).")
+            if "--require-crosscheck" in sys.argv:
+                failures.append("NumPy/SciPy not installed, but --require-crosscheck was given")
+            else:
+                print("NOTE: NumPy/SciPy not installed; crosscheck.py not run (CI passes --require-crosscheck).")
     for n in notes:
         print("NOTE:", n)
     if failures:
