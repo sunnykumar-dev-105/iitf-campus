@@ -471,7 +471,11 @@ class Command(BaseCommand):
         today = timezone.localdate()
         m = (today.replace(day=1) - timedelta(days=1))
         start = m.replace(day=1)
-        client = APIClient()
+        # Seed uploads go through the real API. Use a host the deployment accepts, so this also works when
+        # ALLOWED_HOSTS does not include Django's default "testserver".
+        from django.conf import settings
+        hosts = [h.lstrip(".") for h in settings.ALLOWED_HOSTS if h and h != "*"]
+        client = APIClient(HTTP_HOST=hosts[0] if hosts else "localhost")
         so, au = self.u["sustainability_officer"], self.u["auditor"]
         docs = [
             ("electricity_bill", "LIB", ["SAMPLE POWER UTILITY - FICTIONAL BILL", "Consumer No: 7740012345", f"Billing Period: {start:%d-%m-%Y} to {m:%d-%m-%Y}",
