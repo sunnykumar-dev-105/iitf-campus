@@ -6,7 +6,21 @@
 
 [**Project website**](https://iitf-campus.pages.dev/) · [Interactive case study](https://sunnykumar-dev-105.github.io/#iitf) · [Research and results](RESEARCH.md) · [Test report](TEST_REPORT.md)
 
-**Sunny Kumar** · Independent research and engineering, 2026. The website presents the research and product screens. Web and mobile development continues separately.
+**Sunny Kumar** · Independent, AI-assisted redevelopment · 28 December 2026
+
+[Web app](https://iitf-campus.pages.dev/app/) · [Mobile](https://iitf-campus.pages.dev/mobile/) · [GitHub](https://github.com/sunnykumar-dev-105/iitf-campus/tree/dev/0.3) · [Paper](https://sunnykumar-dev-105.github.io/documents/IITF_Campus_Research_Working_Paper.pdf) · [Android releases](https://github.com/sunnykumar-dev-105/iitf-campus/releases)
+
+### Development edition · dev/0.3
+
+The installable React and TypeScript app uses Supabase Auth, PostgreSQL row-level security and Storage. Flutter queues field reports offline and uses stable identifiers to prevent duplicate submissions on reconnect. Staff review OCR results before accepting evidence. The web and mobile demos use fictional data and require no account.
+
+The campus Research Lab reproduced 684 of 684 reference cells and matched 120 of 120 planner cross-checks. These checks compare calculations on fixed inputs. Field savings would require measured consumption after implementation.
+
+**311 reported local passes** (109 backend, 146 web unit, 33 browser and 23 Flutter). [All 8 CI jobs passed](https://github.com/sunnykumar-dev-105/iitf-campus/actions/runs/52246083010) at `f9a850a`. These results cover the development branch. The hosted version can differ. Use the mobile and release pages to check availability.
+
+### Reference edition · main
+
+The setup, test counts and screenshots below describe the Django and OR-Tools reference edition. The working paper reports computational findings.
 
 **Try this question.** If the projected savings on a fan replacement fall by a quarter, would you still buy it? [Adjust the assumption](https://sunnykumar-dev-105.github.io/#iitf) and trace the decision through the source audit.
 
@@ -56,7 +70,7 @@ On the sign-in page, choose a role under **Explore the sample campus**. Everythi
 
 Production-like stack: `docker compose up --build` (PostgreSQL + app on :8000). See [DEPLOYMENT.md](DEPLOYMENT.md).
 
-## Tests
+## Reference edition tests
 
 | Suite | Command | Result (27 Dec 2026) |
 |---|---|---|
@@ -97,3 +111,4 @@ Mobile: [report a problem](docs/screenshots/09-mobile-report-problem.png) · [st
 ## Licence
 
 No licence has been chosen yet; until the author adds one, all rights are reserved. Research data in `research/source` consists of figures transcribed from public documents, which remain the property of their publishers.
+
