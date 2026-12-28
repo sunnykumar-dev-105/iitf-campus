@@ -2,9 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iitf_campus/cloud/cloud_api.dart';
 import 'package:iitf_campus/cloud/cloud_app.dart';
+import 'package:iitf_campus/cloud/cloud_screens.dart';
 import 'package:iitf_campus/cloud/cloud_sync.dart';
 import 'package:iitf_campus/cloud/field.dart';
 import 'package:iitf_campus/cloud/ocr_device.dart';
@@ -61,6 +63,8 @@ Future<(FakeSupabase, OfflineQueue)> boot(WidgetTester t, String email) async {
   await settle(t, 10);
   await t.enterText(find.widgetWithText(TextField, 'Email'), email);
   await t.enterText(find.widgetWithText(TextField, 'Password'), 'pw');
+  await t.ensureVisible(find.widgetWithText(FilledButton, 'Sign in'));
+  await t.pump();
   await t.tap(find.widgetWithText(FilledButton, 'Sign in'));
   await settle(t);
   return (fake, q);
@@ -184,6 +188,36 @@ void main() {
     expect(issue['photo_id'], fake.rows['evidence']!.single['id']);
   });
 
+  testWidgets('without an account, the on-phone demo campus opens and a report syncs to it', (t) async {
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final real = FakeSupabase();
+    final (q, photo, pending) = (await t.runAsync(() async {
+      final dir = await Directory.systemTemp.createTemp('w');
+      final img = File('${dir.path}/p.jpg')..writeAsBytesSync([0xff, 0xd8, 0xff, 0xe0, 3, 2]);
+      return (await OfflineQueue.open(path: '${dir.path}/q.db', factory: databaseFactoryFfi), img.path, '${dir.path}/pending');
+    }))!;
+    await t.pumpWidget(CloudRoot(queue: q, pendingDir: pending, onServerEdition: () {}, reader: FakeReader(bill), pick: (_) async => photo, watchConnectivity: false,
+        apiFactory: (u, k) => CloudApi(url: u, key: k, client: real.client(), store: MemorySessionStore())));
+    await settle(t, 10);
+    expect(find.text('Try the fictional demo'), findsOneWidget);
+    await tapText(t, 'Priya · Student');
+    expect(find.text('Fictional demo campus. No real people or records.'), findsOneWidget);
+    await tapText(t, 'Riverbend Institute');
+    await tapText(t, 'Science Block');
+    await tapText(t, 'Chemistry Lab 2');
+    await tapText(t, 'Report a problem here');
+    await tapText(t, 'Water leak');
+    await t.enterText(find.widgetWithText(TextField, 'What is wrong?'), 'Tap drips');
+    await tapText(t, 'Send report');
+    final unsent = await t.runAsync(() => q.unsent(const QueueScope(user: 'u-priya', org: org, server: demoUrl)));
+    expect(unsent, isEmpty);
+    expect(real.requests, 0, reason: 'the demo never uses the configured workspace client');
+    expect((await SharedPreferences.getInstance()).getString('cloud_url'), isNull);
+  });
+
   testWidgets('a student sends mission work for their team', (t) async {
     final (fake, _) = await boot(t, 'priya@example.test');
     await tapText(t, 'Missions');
@@ -236,4 +270,17 @@ void main() {
     await tapText(t, 'Mine');
     expect(find.text('No reports from you yet'), findsOneWidget);
   });
+
+  testWidgets('a refused camera permission is explained, not silent', (t) async {
+    String? got = 'unchanged';
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: Builder(builder: (context) => TextButton(
+        onPressed: () async => got = await pickExplained(context, (_) async => throw PlatformException(code: 'camera_access_denied'), true),
+        child: const Text('go'))))));
+    await t.tap(find.text('go'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(got, isNull);
+    expect(find.textContaining('Camera access is off for IITF Campus'), findsOneWidget);
+  });
 }
+

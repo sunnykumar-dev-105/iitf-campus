@@ -10,6 +10,7 @@ import { LocalBackend } from '../data/local/localBackend';
 import { SupabaseBackend } from '../data/cloud/supabaseBackend';
 import { listQueue } from '../data/offlineQueue';
 import { Sheet } from './ui';
+import { InstallLinks } from './install';
 
 export const NAV = {
   today: { to: '/', label: 'Today', icon: Sun },
@@ -75,6 +76,8 @@ function WorkspaceBadge() {
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="chip bg-clay-soft text-clay" title="Everything you do here is stored only in this browser. Nothing is sent to a server.">Demo campus · this browser only · fictional</span>
         {!online && <span className="chip bg-paper-2 text-muted"><WifiOff className="size-3" aria-hidden />offline — demo still works</span>}
+        <a className="chip bg-paper-2 text-ink underline-offset-2 hover:underline" href={`${import.meta.env.BASE_URL}?signin`}>Sign in to a real workspace</a>
+        <InstallLinks />
       </div>
     );
   }
@@ -83,6 +86,7 @@ function WorkspaceBadge() {
       <span className="chip bg-sky text-forest">Cloud workspace · {(backend as SupabaseBackend).memberships.find((m) => m.org_id === identity.orgId)?.org_name}</span>
       {online ? <span className="chip bg-ok-soft text-ok"><Wifi className="size-3" aria-hidden />connected</span> : <span className="chip bg-amber-soft text-amber"><WifiOff className="size-3" aria-hidden />offline</span>}
       {queued > 0 && <NavLink to="/workspace" className="chip bg-amber-soft text-amber"><CloudUpload className="size-3" aria-hidden />{queued} not yet synced</NavLink>}
+      <InstallLinks />
     </div>
   );
 }

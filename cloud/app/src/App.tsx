@@ -34,7 +34,10 @@ type State =
 
 const params = new URLSearchParams(location.search);
 if (params.has('invite')) sessionStorage.setItem('iitf-invite', params.get('invite')!);
-if (params.has('start')) localStorage.removeItem(MODE_KEY);
+// The fictional demo is the default entry. ?signin (or the older ?start, or an invitation) opens the
+// sign-in screen instead and forgets an earlier demo choice, so a confirmation link lands in the workspace.
+const wantsSignIn = ['signin', 'start', 'invite'].some((k) => params.has(k));
+if (wantsSignIn) localStorage.removeItem(MODE_KEY);
 
 export default function App() {
   const [state, setState] = useState<State>({ kind: 'loading' });
@@ -70,7 +73,7 @@ export default function App() {
         unsub = () => sub.subscription.unsubscribe();
         if (data.session && localStorage.getItem(MODE_KEY) !== 'demo') return openCloud(data.session);
       }
-      if (localStorage.getItem(MODE_KEY) === 'demo') return openDemo();
+      if (!wantsSignIn) return openDemo();
       setState({ kind: 'start', notice: sessionStorage.getItem('iitf-invite') ? 'You have an invitation. Sign in (or create an account) with the email address it was sent to.' : undefined });
     })();
     return () => unsub();

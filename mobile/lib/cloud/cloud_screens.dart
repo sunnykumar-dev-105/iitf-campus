@@ -2,6 +2,7 @@
 // then report a problem, record a meter reading or see what is open there.
 // Repairs for facility staff, mission work for students, and "Mine" for everyone.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -9,6 +10,7 @@ import '../api.dart' show ApiException;
 import '../queue.dart';
 import 'cloud_state.dart';
 import 'cloud_sync.dart';
+import 'demo_workspace.dart';
 import 'field.dart';
 import 'ocr_device.dart';
 
@@ -20,6 +22,25 @@ typedef PickImage = Future<String?> Function(bool camera);
 
 Future<String?> pickWithCamera(bool camera) async =>
     (await ImagePicker().pickImage(source: camera ? ImageSource.camera : ImageSource.gallery, imageQuality: 82, maxWidth: 1600, maxHeight: 1600))?.path;
+
+/// Runs the picker and explains a refused permission instead of failing silently.
+Future<String?> pickExplained(BuildContext context, PickImage pick, bool camera) async {
+  try {
+    return await pick(camera);
+  } on PlatformException catch (e) {
+    if (!context.mounted) return null;
+    final denied = e.code.contains('denied') || e.code.contains('access');
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      duration: const Duration(seconds: 8),
+      content: Text(denied
+          ? (camera
+              ? 'Camera access is off for IITF Campus. Allow it in Settings › Apps › IITF Campus › Permissions, or choose a photo from the Gallery.'
+              : 'Photo access is off for IITF Campus. Allow it in Settings › Apps › IITF Campus › Permissions, or take a photo instead.')
+          : 'Could not open the ${camera ? 'camera' : 'gallery'}. Try again, or use the ${camera ? 'Gallery' : 'camera'}.'),
+    ));
+    return null;
+  }
+}
 
 class CloudScope extends InheritedNotifier<CloudState> {
   const CloudScope({super.key, required CloudState state, required this.reader, required this.pick, this.scanner = true, required super.child}) : super(notifier: state);
@@ -54,8 +75,9 @@ const statusText = {'reported': 'Reported', 'assigned': 'Assigned', 'resolved': 
 // ---------------------------------------------------------------------------
 
 class CloudSignInScreen extends StatefulWidget {
-  const CloudSignInScreen({super.key, required this.onConnect, required this.onServerEdition, this.url = '', this.key_ = '', this.expired = false});
+  const CloudSignInScreen({super.key, required this.onConnect, required this.onServerEdition, this.onDemo, this.url = '', this.key_ = '', this.expired = false});
   final Future<void> Function(String url, String key, String email, String password) onConnect;
+  final Future<void> Function(String email)? onDemo;
   final VoidCallback onServerEdition;
   final String url;
   final String key_;
@@ -89,18 +111,49 @@ class _CloudSignInScreenState extends State<CloudSignInScreen> {
     }
   }
 
+  Future<void> demo(String who) async {
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      await widget.onDemo!(who);
+    } on ApiException catch (x) {
+      if (mounted) setState(() => error = x.message);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Widget demoCard(BuildContext context) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Try the fictional demo', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            const Text('No account needed. It runs on this phone with made-up data, sends nothing anywhere and resets when the app restarts. Camera, text reading, QR codes and offline saving work as in a real workspace.'),
+            const SizedBox(height: 12),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final (who, label) in demoPeople) OutlinedButton(onPressed: busy ? null : () => demo(who), child: Text(label)),
+            ]),
+          ]),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final preset = widget.url.isNotEmpty && widget.key_.isNotEmpty;
     return Scaffold(
       body: SafeArea(
-        child: ListView(padding: const EdgeInsets.all(24), children: [
+        // Built eagerly (a short form), so every field exists even on small screens.
+        child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const SizedBox(height: 24),
           const CircleAvatar(radius: 28, backgroundColor: forest, child: Icon(Icons.park_outlined, color: Colors.white)),
           const SizedBox(height: 12),
           Text('IITF Campus', style: Theme.of(context).textTheme.headlineMedium),
           const Text('Report problems where you find them, record meter readings and do mission work. Works offline.'),
           const SizedBox(height: 20),
+          if (widget.onDemo != null) ...[demoCard(context), const SizedBox(height: 20), Text('Sign in to your workspace', style: Theme.of(context).textTheme.titleMedium)],
           if (widget.expired) const Card(child: ListTile(leading: Icon(Icons.lock_clock), title: Text('Your session expired. Sign in again; items saved on this phone are kept and sent only for your account.'))),
           ExpansionTile(
             initiallyExpanded: !preset,
@@ -121,10 +174,10 @@ class _CloudSignInScreenState extends State<CloudSignInScreen> {
           const SizedBox(height: 16),
           FilledButton(onPressed: busy ? null : go, child: Text(busy ? 'Signing in…' : 'Sign in')),
           const SizedBox(height: 8),
-          const Text('Accounts come by invitation from the campus web app. To look around first, open the fictional demo at iitf-campus.pages.dev/app/ in a browser.', style: TextStyle(fontSize: 13)),
+          const Text('Accounts come by invitation from the campus web app at iitf-campus.pages.dev/app/.', style: TextStyle(fontSize: 13)),
           const SizedBox(height: 24),
           TextButton(onPressed: widget.onServerEdition, child: const Text('Use a self-hosted server instead')),
-        ]),
+        ])),
       ),
     );
   }
@@ -492,9 +545,9 @@ class PhotoField extends StatelessWidget {
           trailing: IconButton(tooltip: 'Remove $label', icon: const Icon(Icons.close), onPressed: () => onChanged(null)));
     }
     return Row(children: [
-      Expanded(child: OutlinedButton.icon(icon: const Icon(Icons.photo_camera_outlined), label: Text('Take $label'), onPressed: () async => onChanged(await pick(true)))),
+      Expanded(child: OutlinedButton.icon(icon: const Icon(Icons.photo_camera_outlined), label: Text('Take $label'), onPressed: () async => onChanged(await pickExplained(context, pick, true)))),
       const SizedBox(width: 8),
-      Expanded(child: OutlinedButton.icon(icon: const Icon(Icons.photo_library_outlined), label: const Text('Gallery'), onPressed: () async => onChanged(await pick(false)))),
+      Expanded(child: OutlinedButton.icon(icon: const Icon(Icons.photo_library_outlined), label: const Text('Gallery'), onPressed: () async => onChanged(await pickExplained(context, pick, false)))),
     ]);
   }
 }

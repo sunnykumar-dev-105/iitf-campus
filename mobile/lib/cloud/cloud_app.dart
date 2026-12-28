@@ -8,6 +8,7 @@ import '../queue.dart';
 import 'cloud_api.dart';
 import 'cloud_screens.dart';
 import 'cloud_state.dart';
+import 'demo_workspace.dart';
 import 'ocr_device.dart';
 
 /// The cloud edition: sign in to a Supabase campus workspace, then place-first field work.
@@ -30,6 +31,7 @@ class _CloudRootState extends State<CloudRoot> {
   String key = defaultCloudKey;
   bool loading = true;
   bool expired = false;
+  DemoWorkspace? demo; // set while the on-phone fictional demo is open
   StreamSubscription? _net;
   Timer? _timer;
 
@@ -61,6 +63,7 @@ class _CloudRootState extends State<CloudRoot> {
         final st = state;
         if (st == null) return;
         st.online = !r.contains(ConnectivityResult.none);
+        demo?.offline = !st.online; // the demo honours the real signal, so offline saving behaves as it would
         if (st.online) {
           st.sync();
         } else {
@@ -79,6 +82,7 @@ class _CloudRootState extends State<CloudRoot> {
       expired = s.sessionExpired;
       s.removeListener(_changed);
       state = null;
+      demo = null;
     }
     if (mounted) setState(() {});
   }
@@ -91,6 +95,25 @@ class _CloudRootState extends State<CloudRoot> {
     await prefs.setString('cloud_key', k);
     url = u;
     key = k;
+    expired = false;
+    demo = null;
+    _attach(s);
+    setState(() {});
+  }
+
+  /// Opens the fictional demo: an in-memory workspace on this phone (no account, no network).
+  /// Its session is kept in memory only, so it never replaces a real workspace session.
+  Future<void> openDemo(String email) async {
+    final d = DemoWorkspace();
+    final s = CloudState(api: CloudApi(url: demoUrl, key: demoKey, client: d.client(), store: MemorySessionStore()), queue: widget.queue, pendingDir: widget.pendingDir);
+    // Signing in to the on-phone demo needs no signal. Only then does it follow the real
+    // connection, so saving without a signal and sending later behave as in a real workspace.
+    await s.signIn(email, demoPassword);
+    if (widget.watchConnectivity) {
+      d.offline = (await Connectivity().checkConnectivity()).contains(ConnectivityResult.none);
+      s.online = !d.offline;
+    }
+    demo = d;
     expired = false;
     _attach(s);
     setState(() {});
@@ -111,7 +134,7 @@ class _CloudRootState extends State<CloudRoot> {
     if (loading) {
       home = const Scaffold(body: Center(child: CircularProgressIndicator()));
     } else if (s == null) {
-      home = CloudSignInScreen(key: ValueKey('$url|$key|$expired'), url: url, key_: key, expired: expired, onConnect: connect, onServerEdition: widget.onServerEdition);
+      home = CloudSignInScreen(key: ValueKey('$url|$key|$expired'), url: url, key_: key, expired: expired, onConnect: connect, onDemo: openDemo, onServerEdition: widget.onServerEdition);
     } else {
       home = const CloudHome();
     }

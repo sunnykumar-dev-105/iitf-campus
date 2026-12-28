@@ -6,8 +6,8 @@
 <title>IITF Campus — research software for campus sustainability decisions (SIH1372 extension)</title>
 <meta name="description" content="IITF Campus is research software that helps colleges choose and verify sustainability improvements within budget while protecting teaching, laboratories and accessibility. Independent extension of SIH1372 (Smart India Hackathon 2023).">
 <meta property="og:title" content="IITF Campus — campus sustainability decisions that protect education">
-<meta property="og:description" content="Research extension of SIH1372. Reproducible findings, open source, fictional sample data. Not yet deployed as a live application.">
-<meta property="og:image" content="/assets/screens/command-centre.webp">
+<meta property="og:description" content="Research extension of SIH1372. Reproducible findings, open source, fictional sample data. Fictional demo runs in the browser, no account needed.">
+<meta property="og:image" content="/assets/screens/decision-studio.webp">
 <meta name="theme-color" content="#1f4d3a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -26,7 +26,7 @@
       <a href="/#findings">Findings</a>
       <a class="opt" href="/#software">Software</a>
       <a href="/#status">Status</a>
-      <a href="/app/">App</a>
+      <a href="/#get-the-app">Get the app</a>
       <a href="/mobile/">Mobile</a>
     </nav>
   </div>
@@ -36,16 +36,18 @@
 <div class="wrap hero">
   <div>
     <div class="status">
-      <span class="chip">Research software · v0.2.0</span>
-      <span class="chip warn">Not yet hosted as a live application</span>
+      <span class="chip">Research software · v0.3 preview</span>
+      <span class="chip ok">Demo runs in your browser, no account</span>
       <span class="chip">Fictional sample data only</span>
     </div>
     <h1>Campus sustainability decisions that never trade away teaching, labs or access.</h1>
     <p class="lead">IITF Campus helps a college choose, fund, deliver and verify energy, water, accessibility and maintenance improvements within a real budget — and shows, in rupees, what protecting each educational service costs.</p>
     <div class="cta">
-      <a class="btn primary" href="#findings">See the research findings</a>
-      <a class="btn ghost" href="https://github.com/sunnykumar-dev-105/iitf-campus">Source code on GitHub</a>
+      <a class="btn primary" href="/app/">Launch Web App</a>
+      <a class="btn ghost" href="#install">Install Web App</a>
+      <a class="btn ghost" href="#get-the-app" data-android-download>Download Android App</a>
     </div>
+    <p class="cta-note">The web app opens straight into a fictional demo campus: no account, no sign-up, nothing sent to a server.</p>
   </div>
   <div class="campus-art" role="img" aria-label="Illustration: a campus plan with library, laboratories, hostel and an accessible route">
     <svg viewBox="0 0 420 300" role="img" aria-hidden="true">
@@ -63,6 +65,43 @@
     </svg>
   </div>
 </div>
+
+<section id="get-the-app" data-github-repo="sunnykumar-dev-105/iitf-campus">
+  <div class="wrap">
+    <div class="kicker">Try it now</div>
+    <h2>Use the app: no account needed</h2>
+    <p class="lead-in">The web app opens straight into <b>Riverbend Institute</b>, a fictional demo campus. Act as a student, facility staff, a facility manager and other roles, and try every workflow. It runs in your browser, keeps working offline, and sends nothing to a server. Nothing you do there reaches a real workspace.</p>
+    <div class="getapp">
+      <div class="card get">
+        <h3>Web app</h3>
+        <p>Phones, tablets and computers. Nothing to download.</p>
+        <p><a class="btn primary" href="/app/">Launch Web App</a></p>
+        <h3 id="install">Install Web App</h3>
+        <p>Installing adds IITF Campus to your home screen or app list and opens it in its own window. It still works offline.</p>
+        <details data-browser="chrome"><summary>Chrome (Windows, macOS, Linux, ChromeOS)</summary><p>Open <a href="/app/">the web app</a>. Click the install icon at the right of the address bar, or open the menu (⋮) and choose <i>Cast, save and share → Install page as app</i>.</p></details>
+        <details data-browser="edge"><summary>Microsoft Edge</summary><p>Open <a href="/app/">the web app</a>. Click <i>App available</i> in the address bar, or open the menu (…) and choose <i>Apps → Install this site as an app</i>.</p></details>
+        <details data-browser="android"><summary>Android (Chrome or Firefox)</summary><p>Open <a href="/app/">the web app</a>, open the browser menu (⋮) and choose <i>Add to home screen</i>, then <i>Install</i>.</p></details>
+        <details data-browser="samsung"><summary>Samsung Internet</summary><p>Open <a href="/app/">the web app</a>, open the menu (☰) and choose <i>Add page to → Home screen</i>.</p></details>
+        <details data-browser="ios"><summary>iPhone and iPad (Safari)</summary><p>Open <a href="/app/">the web app</a> in Safari, tap <i>Share</i>, then <i>Add to Home Screen</i>. Other browsers on iOS 16.4 and later offer the same option in their share menu.</p></details>
+        <details data-browser="safari"><summary>Safari on a Mac</summary><p>Safari 17 or later: open <a href="/app/">the web app</a> and choose <i>File → Add to Dock</i>.</p></details>
+        <details data-browser="firefox"><summary>Firefox on a computer</summary><p>Firefox on desktop cannot install web apps. Use the app in a tab: once it has been opened, it keeps working offline.</p></details>
+      </div>
+      <div class="card get">
+        <h3>Android app</h3>
+        <p>Students, teachers and facility staff report problems where they find them, record meter readings and do mission work. It uses the camera for photos and QR codes, reads receipts and meters on the phone, and saves work offline until there is a signal. It includes its own fictional demo, so you don't need an account to try it.</p>
+        <p><a class="btn ghost solid unavailable" href="#get-the-app" data-android-download>Download Android App</a></p>
+        <div id="android-status" role="status"><p>There is no signed Android release yet, so there is nothing to download. Publishing needs the owner’s signing key.</p></div>
+        <p class="small">Android only; no iPhone app (use the web app). It is not on Google Play, so Android asks you to allow installs from your browser. <a href="/mobile/">More about the Android app</a>.</p>
+      </div>
+      <div class="card get">
+        <h3>Real workspaces</h3>
+        <p>Organisations using IITF Campus sign in at <a href="/app/?signin">/app/?signin</a>, in the browser or the Android app. People see only their own organisation, and only what their role allows; the database enforces this, not just the screens.</p>
+        <p><b>Email limit, stated plainly:</b> new accounts must confirm their email address. This free workspace still uses Supabase’s built-in mailer, which delivers only to the project team’s own addresses and sends just a few messages an hour. Until a mail service is connected, self sign-up emails will usually not arrive. Ask your administrator to create your account for you.</p>
+        <p class="small">The demo needs none of this.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="origin">
   <div class="wrap">
@@ -149,7 +188,7 @@
   <div class="wrap">
     <div class="kicker">Engineering</div>
     <h2>What the software does</h2>
-    <p class="sub">The reference release is the full institutional edition: Django REST API, React PWA and a Flutter Android app. The campus-centred cloud edition is at <a href="/app/">/app/</a>: a fictional demo campus runs entirely in your browser and keeps working offline. A cloud workspace (Supabase) appears only after an administrator connects one.</p>
+    <p class="sub">Two editions share the research. The cloud edition is what you can use here: the web app at <a href="/app/">/app/</a> and the Android app, both with a fictional demo campus and sign-in to a Supabase workspace. The reference edition (Django REST API, React PWA, Flutter) is for institutions that host their own server.</p>
     <div class="arch" aria-label="Architecture">
       <div class="box"><b>React PWA</b>16 workspaces by role; offline queue and drafts bound to user, organisation and server</div>
       <div class="box"><b>Flutter app</b>Students, teachers and maintenance staff; SQLite offline queue; photo-before-record ordering</div>
@@ -167,16 +206,16 @@
   <div class="wrap">
     <div class="kicker">Actual screenshots</div>
     <h2>The running software</h2>
-    <p class="sub">These are captures of the real application on local development servers, not mockups. All people, places and figures are fictional sample data. Each caption names the version.</p>
+    <p class="sub">Captures of the current web app at <a href="/app/">/app/</a>, taken automatically from the packaged build (<code>cloud/app/e2e/site-shots.mjs</code>), which refuses to capture a page showing an error. All people, places and figures are fictional demo data.</p>
     <div class="gallery">
-      <figure><img src="/assets/screens/command-centre.webp" alt="Command Centre showing items needing attention" loading="lazy" width="1400" height="1087"><figcaption><b>Command Centre</b>What needs each role's attention, ordered by urgency.<span class="tag">v0.1.0 · desktop · local build · 27 Dec 2026</span></figcaption></figure>
-      <figure><img src="/assets/screens/decision-studio.webp" alt="Decision Studio plan with explanation of chosen projects" loading="lazy" width="1400" height="1540"><figcaption><b>Decision Studio</b>Optimal plan within budget and service floors, with the reason for each choice.<span class="tag">v0.1.0 · desktop · local build</span></figcaption></figure>
-      <figure><img src="/assets/screens/missionguard.webp" alt="MissionGuard board of protected educational services" loading="lazy" width="1400" height="1054"><figcaption><b>MissionGuard</b>Protected services and their current status.<span class="tag">v0.1.0 · desktop · local build</span></figcaption></figure>
-      <figure><img src="/assets/screens/evidence-ocr.webp" alt="Evidence confirmation with OCR fields beside the document, dark theme" loading="lazy" width="1400" height="1411"><figcaption><b>Evidence confirmation</b>OCR fields beside the original document; a person confirms or corrects each one.<span class="tag">v0.1.0 · desktop · dark theme · generated fictional bill</span></figcaption></figure>
-      <figure><img src="/assets/screens/research-lab.webp" alt="Research Lab reproducing the SIH1372 experiments" loading="lazy" width="1400" height="1136"><figcaption><b>Research Lab</b>Runs the reproductions and reports every reference check.<span class="tag">v0.1.0 · desktop · local build</span></figcaption></figure>
-      <figure><img src="/assets/screens/campus-explorer.webp" alt="Campus Explorer site hierarchy" loading="lazy" width="1400" height="875"><figcaption><b>Campus Explorer</b>Buildings, rooms, meters and assets in one hierarchy.<span class="tag">v0.1.0 · desktop · local build</span></figcaption></figure>
-      <figure><img src="/assets/screens/tablet-decisions.webp" alt="Decision Studio on a tablet-width screen" loading="lazy" width="820" height="902"><figcaption><b>Tablet layout</b>Decision Studio at 820 px.<span class="tag">v0.2.0 · tablet · automated UI audit</span></figcaption></figure>
-      <figure><img src="/assets/screens/mobile-report.webp" alt="Student problem report on a phone-width screen" loading="lazy" width="390" height="844" style="max-width:300px;margin:auto"><figcaption><b>Phone layout</b>A student reporting a campus problem at 390 px.<span class="tag">v0.2.0 · mobile web · automated UI audit</span></figcaption></figure>
+      <figure><img src="/assets/screens/today.webp" alt="Today view for the administrator of the fictional demo campus" loading="lazy" width="1400" height="900"><figcaption><b>Today</b>What needs this person's attention, in order.<span class="tag">v0.3 web app · fictional demo · desktop · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/decision-studio.webp" alt="Decision Studio with the recommended plan, the cost of protecting services and a budget sweep" loading="lazy" width="1400" height="1549"><figcaption><b>Decision Studio</b>Best plan within budget and service floors, the reason for each measure, and a budget sweep.<span class="tag">v0.3 web app · fictional demo · desktop · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/campus-atlas.webp" alt="Campus atlas of buildings and places with open problems" loading="lazy" width="1400" height="900"><figcaption><b>Campus atlas</b>Buildings, rooms and their open problems in one hierarchy.<span class="tag">v0.3 web app · fictional demo · desktop · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/campus-care.webp" alt="Campus Care board of reported problems" loading="lazy" width="1400" height="900"><figcaption><b>Campus Care</b>Reported problems from report to verified fix.<span class="tag">v0.3 web app · fictional demo · desktop · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/evidence.webp" alt="Evidence list with OCR suggestions awaiting confirmation" loading="lazy" width="1400" height="900"><figcaption><b>Evidence</b>Bills and photos; text read in the browser, confirmed by a person.<span class="tag">v0.3 web app · fictional demo · desktop · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/research-lab.webp" alt="Research Lab: 684 of 684 cells match and 120 of 120 planner cases agree" loading="lazy" width="1400" height="901"><figcaption><b>Research Lab</b>The SIH1372 reproduction re-run in the browser: every cell matches.<span class="tag">v0.3 web app · fictional demo · desktop · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/tablet-roadmap.webp" alt="Roadmap on a tablet-width screen" loading="lazy" width="820" height="1180"><figcaption><b>Tablet layout</b>Roadmap at 820 px.<span class="tag">v0.3 web app · fictional demo · tablet · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/phone-missions.webp" alt="Student missions on a phone-width screen" loading="lazy" width="390" height="844" style="max-width:300px;margin:auto"><figcaption><b>Phone layout</b>A student's missions at 390 px.<span class="tag">v0.3 web app · fictional demo · phone · 28 Dec 2026</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -185,25 +224,25 @@
   <div class="wrap">
     <div class="kicker">Status</div>
     <h2>Deployment and testing status</h2>
-    <p class="sub">As of 27 December 2026, release v0.2.0 (<a href="https://github.com/sunnykumar-dev-105/iitf-campus/commit/f4c27d9">f4c27d9</a>).</p>
+    <p class="sub">As of 28 December 2026, v0.3 preview on the <a href="https://github.com/sunnykumar-dev-105/iitf-campus/tree/dev/0.3">dev/0.3</a> branch. The v0.2.0 release on main is unchanged.</p>
     <div class="stats">
-      <div class="stat"><div class="v">105</div><div class="k">backend tests passing (SQLite and PostgreSQL)</div></div>
-      <div class="stat"><div class="v">14 · 8</div><div class="k">web unit · end-to-end tests passing</div></div>
-      <div class="stat"><div class="v">10</div><div class="k">Flutter tests passing</div></div>
-      <div class="stat"><div class="v">6 / 6</div><div class="k">CI jobs green: backend, research, web, e2e, container, mobile</div></div>
+      <div class="stat"><div class="v">109</div><div class="k">backend tests (Django, OR-Tools, OCR) passing</div></div>
+      <div class="stat"><div class="v">146 · 33</div><div class="k">web app unit tests · browser journeys at three widths</div></div>
+      <div class="stat"><div class="v">23</div><div class="k">database access-control and workflow tests (PostgreSQL 17 in CI)</div></div>
+      <div class="stat"><div class="v">23</div><div class="k">Flutter tests passing</div></div>
     </div>
     <div class="grid2" style="margin-top:18px">
       <div class="card"><h3>Verified</h3><ul class="tight">
-        <li>Continuous integration on GitHub Actions: <a href="https://github.com/sunnykumar-dev-105/iitf-campus/actions/runs/52075494400">latest green run</a>.</li>
-        <li>Container image verified against PostgreSQL in CI: migrations, health, sign-in, evidence persistence, backup and restore.</li>
-        <li>Android app exercised on an <strong>emulator</strong>: offline report, reconnect, single sync.</li>
-        <li>UI checked automatically at desktop, tablet and phone widths for five roles.</li>
-        <li>Cloud edition: browser journeys at three widths (accessibility, in-browser OCR, offline) and database access-control tests on PostgreSQL 17 in CI.</li>
+        <li>Continuous integration on GitHub Actions for every push to <a href="https://github.com/sunnykumar-dev-105/iitf-campus/tree/dev/0.3">dev/0.3</a>, including the database tests on PostgreSQL 17.</li>
+        <li>The web app’s fictional demo opens with no account, works offline, and passed automated accessibility checks at phone, tablet and desktop widths.</li>
+        <li>The live Supabase project answers: anonymous requests to its tables are refused, and so is sign-in with a made-up account.</li>
+        <li>Android release build on an <strong>emulator</strong>: the on-phone demo, an offline report with a camera photo sent once after reconnecting, meter and receipt text read on the phone, and a refused camera permission explained.</li>
       </ul></div>
       <div class="card"><h3>Not yet done</h3><ul class="tight">
-        <li>No public cloud workspace with real users: <a href="/app/">/app/</a> runs a fictional demo in your browser only.</li>
-        <li>No testing on a physical phone, camera or QR scanner.</li>
-        <li>No public Android download (release signing pending).</li>
+        <li>No real users yet. Self sign-up emails mostly won’t arrive until a mail service is connected; administrators create accounts.</li>
+        <li>No sign-in with a real account has been tested against the live workspace.</li>
+        <li>No testing on a physical phone, and no real QR code scanned.</li>
+        <li>No signed Android release, so nothing to download yet.</li>
         <li>No field study, real institution or real users.</li>
       </ul></div>
     </div>
@@ -232,5 +271,6 @@
     <span><a href="https://github.com/sunnykumar-dev-105/iitf-campus">GitHub</a> · <a href="/app/">App</a> · <a href="/mobile/">Mobile</a> · <a href="https://post4planet.pages.dev/">Sister project: Post4Planet</a></span>
   </div>
 </footer>
+<script src="/assets/get-app.js" defer></script>
 </body>
 </html>

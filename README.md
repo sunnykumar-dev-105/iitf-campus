@@ -60,10 +60,10 @@ Production-like stack: `docker compose up --build` (PostgreSQL + app on :8000). 
 
 | Suite | Command | Result (27 Dec 2026) |
 |---|---|---|
-| Backend (pytest, SQLite) | `cd backend && pytest -o addopts=""` | 105 passed |
+| Backend (pytest, SQLite) | `cd backend && pytest -o addopts=""` | 109 passed |
 | Web unit (Vitest) | `cd web && npm test` | 14 passed |
 | End-to-end (Playwright, desktop + mobile) | `cd web && npx playwright test` | 8 passed |
-| Mobile (flutter test) | `cd mobile && flutter test` | 21 passed |
+| Mobile (flutter test) | `cd mobile && flutter test` | 23 passed |
 | GitHub Actions (PostgreSQL, research verifier, e2e, container integration, Flutter) | `.github/workflows/ci.yml` | all jobs green |
 | Research reproduction | Research Lab or `pytest tests/test_research.py` | 39/39 reference checks match |
 

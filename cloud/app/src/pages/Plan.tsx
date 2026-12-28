@@ -216,13 +216,13 @@ function Result({ run, scenario, onSubmit, busy, canSubmit }: { run: Run; scenar
           <div><div className="text-xs text-muted">Staff hours</div><div className="text-xl font-semibold num">{e.staff}{inputs.scenario.staff_hours !== null && <span className="text-sm text-muted"> / {inputs.scenario.staff_hours}</span>}</div></div>
         </div>
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Recommended measures"><table className="mt-4 w-full min-w-[560px] text-sm">
-          <thead className="text-left text-xs text-muted"><tr><th className="py-1">Measure</th><th className="text-right">Capital</th><th className="text-right">Own NPV</th><th className="pl-3">Why it is in the plan</th></tr></thead>
+          <thead className="text-left text-xs text-muted"><tr><th className="py-1">Measure</th><th className="text-right">Capital</th><th className="pl-3 text-right">Own NPV</th><th className="pl-3">Why it is in the plan</th></tr></thead>
           <tbody>
             {e.ids.map((id) => {
               const o = opt.get(id)!;
               const own = af * netBenefit(o, inputs.scenario.benefit_factor) - o.capital;
               const svc = Object.entries(o.service).filter(([, v]) => v > 0).map(([k]) => inputs.rules.find((r) => r.id === k)?.name).filter(Boolean);
-              return <tr key={id} className="border-t border-line align-top"><td className="py-1.5 pr-2">{o.title}</td><td className="text-right num">{inr(o.capital)}</td><td className={clsx('text-right num', own < 0 && 'text-bad')}>{inr(own)}</td>
+              return <tr key={id} className="border-t border-line align-top"><td className="py-1.5 pr-2">{o.title}</td><td className="pl-2 text-right num">{inr(o.capital)}</td><td className={clsx('pl-3 text-right num', own < 0 && 'text-bad')}>{inr(own)}</td>
                 <td className="pl-3 text-xs">{svc.length ? `Needed for: ${svc.join(', ')}` : o.mandatory ? 'Mandatory' : own > 0 ? 'Pays back within the horizon and fits the remaining budget' : 'Enables another chosen measure'}</td></tr>;
             })}
           </tbody>
@@ -250,8 +250,8 @@ function Result({ run, scenario, onSubmit, busy, canSubmit }: { run: Run; scenar
           <button className="btn btn-ghost btn-sm" onClick={() => setSweep(budgetSweep(inputs))}>Budget sweep</button>
           <button className="btn btn-ghost btn-sm" onClick={() => setSwitches(Object.fromEntries(e.ids.map((id) => [id, switchingPoint(inputs, id)])))}>Switching points</button>
         </div>
-        {sweep && <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Budget sweep"><table className="mt-3 w-full min-w-[420px] text-sm"><thead className="text-left text-xs text-muted"><tr><th>Budget</th><th>Result</th><th className="text-right">NPV</th><th>Same plan?</th></tr></thead><tbody>
-          {sweep.map((s) => <tr key={s.factor} className="border-t border-line"><td className="py-1 num">{inr(s.budget, { compact: true })}</td><td>{s.status}</td><td className="text-right num">{inr(s.npv, { compact: true })}</td><td>{s.status === 'infeasible' ? '—' : s.ids.join() === e.ids.join() ? 'yes' : <Chip tone="warn">changes</Chip>}</td></tr>)}
+        {sweep && <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Budget sweep"><table className="mt-3 w-full min-w-[420px] text-sm"><thead className="text-left text-xs text-muted"><tr><th>Budget</th><th>Result</th><th className="text-right">NPV</th><th className="pl-4">Same plan?</th></tr></thead><tbody>
+          {sweep.map((s) => <tr key={s.factor} className="border-t border-line"><td className="py-1 num">{inr(s.budget, { compact: true })}</td><td>{s.status}</td><td className="text-right num">{inr(s.npv, { compact: true })}</td><td className="pl-4">{s.status === 'infeasible' ? '—' : s.ids.join() === e.ids.join() ? <Chip tone="ok">same</Chip> : <Chip tone="warn">changes</Chip>}</td></tr>)}
         </tbody></table></div>}
         {switches && <ul className="mt-3 space-y-1 text-sm">{Object.entries(switches).map(([id, v]) => <li key={id} className="flex justify-between gap-2"><span>{opt.get(id)!.title}</span><span className="num">{v === null ? 'stays in the plan even with no saving (needed for a protected service or another measure)' : v >= 1 ? 'chosen only at full projected saving' : `leaves the plan if its saving is below ${(v * 100).toFixed(1)}% of projection`}</span></li>)}</ul>}
         <p className="mt-2 text-xs text-muted">A switching point says which assumptions are worth verifying: if a measure's saving is close to its switching point, measure it before committing.</p>

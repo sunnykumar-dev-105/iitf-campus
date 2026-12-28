@@ -55,7 +55,7 @@ function Demo({ backend }: { backend: LocalBackend }) {
           <button className="btn btn-danger" disabled={busy} onClick={() => { if (confirm('Reset the demo campus? Your changes in this browser will be lost.')) run(() => backend.reset(), 'Demo campus reset.'); }}><RotateCcw className="size-4" aria-hidden />Reset demo</button>
         </div>
         <p className="mt-3 text-xs text-muted">Leave the demo from the start screen to sign in to a cloud workspace, if one has been set up.</p>
-        <a className="btn btn-ghost btn-sm mt-2" href={`${import.meta.env.BASE_URL}?start`}>Back to the start screen</a>
+        <a className="btn btn-ghost btn-sm mt-2" href={`${import.meta.env.BASE_URL}?signin`}>Sign in to a real workspace</a>
       </Section>
     </div>
   );

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile app — IITF Campus</title>
-<meta name="description" content="Status of the IITF Campus Android app: emulator-tested development build, no public download yet.">
+<meta name="description" content="The IITF Campus Android app: on-phone fictional demo, offline reports with photos, meter readings read on the phone. Emulator-tested; no signed release yet.">
 <meta name="theme-color" content="#1f4d3a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -33,26 +33,35 @@
   <div class="wrap">
     <div class="kicker">Mobile</div>
     <h1>The Android app</h1>
-    <p class="sub">A Flutter app for students, teachers and maintenance staff: report a campus problem, attach photos, and keep working offline. Reports are queued on the device and sent once, even if the connection drops mid-upload.</p>
-    <div class="status"><span class="chip">Flutter · Android</span><span class="chip ok">Tested on an Android emulator</span><span class="chip warn">No public download yet</span></div>
+    <p class="sub">A Flutter app for students, facility staff and managers. Find or scan a room, report a problem with a photo (optionally keeping your name private), record meter readings read from a photo on the phone, and do mission work. It works without a signal and sends each item once. A fictional demo campus is built in: no account needed.</p>
+    <div class="status"><span class="chip">Flutter · Android</span><span class="chip ok">Release build tested on an emulator</span><span class="chip warn">No signed release yet</span></div>
     <div class="phones" style="margin-top:24px">
-      <figure><img src="/assets/screens/android-offline-places.webp" alt="Android app offline, choosing a campus place from the cached list" loading="lazy" width="420" height="937"><figcaption><b>Offline start</b>Signed in and places restored from the device cache.<span class="tag">v0.2.0 · Android emulator (API 35)</span></figcaption></figure>
-      <figure><img src="/assets/screens/android-saved-offline.webp" alt="Report saved offline and waiting to sync" loading="lazy" width="420" height="937"><figcaption><b>Saved offline</b>The report waits in the device queue.<span class="tag">v0.2.0 · Android emulator</span></figcaption></figure>
-      <figure><img src="/assets/screens/android-synced.webp" alt="Report synced after reconnecting" loading="lazy" width="420" height="937"><figcaption><b>Synced</b>After reconnecting, exactly one record on the server.<span class="tag">v0.2.0 · Android emulator</span></figcaption></figure>
+      <figure><img src="/assets/screens/android-campus.webp" alt="Android app: the fictional demo campus opened without an account" loading="lazy" width="420" height="937"><figcaption><b>Demo, no account</b>The on-phone demo campus, opened from the start screen.<span class="tag">v0.3.0 release build · Android emulator (API 35) · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/android-report.webp" alt="Reporting a water leak in Chemistry Lab 2 with a camera photo" loading="lazy" width="420" height="937"><figcaption><b>Report with photo</b>Place chosen from the tree; photo from the camera.<span class="tag">v0.3.0 release build · Android emulator (API 35) · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/android-offline.webp" alt="App offline with one report and its photo waiting on the phone" loading="lazy" width="420" height="937"><figcaption><b>Saved offline</b>No signal: the report and its photo wait on the phone.<span class="tag">v0.3.0 release build · Android emulator (API 35) · 28 Dec 2026</span></figcaption></figure>
+      <figure><img src="/assets/screens/android-synced.webp" alt="Outbox after reconnecting: report and photo sent" loading="lazy" width="420" height="937"><figcaption><b>Synced</b>After reconnecting, both sent once, automatically.<span class="tag">v0.3.0 release build · Android emulator (API 35) · 28 Dec 2026</span></figcaption></figure>
     </div>
     <h2 style="margin-top:26px">Testing status</h2>
     <div class="grid2">
       <div class="card"><h3>Tested</h3><ul class="tight">
-        <li>10 automated Flutter tests (offline queue isolation, retry safety, photo dependencies); static analysis clean.</li>
-        <li>End to end on an emulator: offline start, report, reconnect, single sync.</li>
+        <li>23 automated Flutter tests, including the on-phone demo, offline queue, retry safety, photo-before-record ordering and the refused-camera message; static analysis clean.</li>
+        <li>Release build (v0.3.0, x86_64) on an Android emulator (API 35), 28 Dec 2026: demo opened with no account and no signal; a report with a camera photo saved offline, then sent once on its own after reconnecting; camera permission refused and explained; QR scanner opened with a live preview.</li>
+        <li>Meter-reading text recognition uses the same on-device ML Kit engine that read a fictional receipt correctly in the Post4Planet app on the same emulator.</li>
+        <li>Sign-in against the real Supabase project from the emulator: a made-up account was refused with a clear message. No real account was signed in.</li>
       </ul></div>
       <div class="card"><h3>Not tested yet</h3><ul class="tight">
-        <li>Camera, QR scanning and photo capture on a physical phone.</li>
-        <li>A signed release build. No APK is offered until one is built, signed and tested.</li>
+        <li>Any physical phone: real camera, QR codes and receipts or meters in daylight.</li>
+        <li>Decoding a real QR code (the emulator camera cannot show one).</li>
+        <li>Signing in with a real account and syncing to the real workspace.</li>
+        <li>A signed release. Until the owner's signing key is set up, nothing is offered for download.</li>
       </ul></div>
     </div>
-    <h2 style="margin-top:34px">Try it today</h2>
-    <p class="sub">Build the development version from source: <code>cd mobile &amp;&amp; flutter run</code>, using the <a href="https://github.com/sunnykumar-dev-105/iitf-campus/tree/main/mobile">mobile folder on GitHub</a>. Instructions for installing the web app (PWA) will appear here once the <a href="/app/">live application</a> is hosted.</p>
+    <h2 style="margin-top:34px">Get it</h2>
+    <div id="get-the-app" data-github-repo="sunnykumar-dev-105/iitf-campus" style="margin-top:22px">
+      <p><a class="btn primary" href="#get-the-app" data-android-download>Download Android App</a></p>
+      <div id="android-status" role="status"><p>There is no signed Android release yet, so there is nothing to download. Publishing needs the owner’s signing key.</p></div>
+      <p class="note">Measured sizes of the current build (one file per phone type): about 36 MiB for most phones (arm64-v8a), 28 MiB for older 32-bit phones and 39 MiB for emulators. Not on Google Play, so Android asks you to allow installs from your browser. No iPhone app: on an iPhone, <a href="/#install">install the web app</a>.</p>
+    </div>
   </div>
 </section>
 </main>
@@ -63,5 +72,6 @@
     <span><a href="https://github.com/sunnykumar-dev-105/iitf-campus">GitHub</a> · <a href="/app/">App</a> · <a href="/mobile/">Mobile</a> · <a href="https://post4planet.pages.dev/">Sister project: Post4Planet</a></span>
   </div>
 </footer>
+<script src="/assets/get-app.js" defer></script>
 </body>
 </html>
